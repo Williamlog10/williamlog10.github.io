@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Human Error · 3D Modeling &amp; VFX · William Mao</title>
-<meta name="description" content="William Mao’s work on Human Error, a seven-person Unity game at RPI. Compare Maya models and UV layouts, inspect map textures and see a station fail and restart.">
+<meta name="description" content="William Mao’s work on Human Error, a seven-person Unity game at RPI. Compare three stations with their in-game models, inspect UVs and see a station fail and restart.">
 <link rel="canonical" href="https://williamlog10.github.io/Human_Error/">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="William Mao · Rendering Technical Artist">
 <meta property="og:title" content="Human Error | 3D Modeling &amp; VFX">
-<meta property="og:description" content="Building the inspection stations for a seven-person Unity game. Maya models, UV layouts, map graphics and particle effects by William Mao.">
+<meta property="og:description" content="Building the inspection stations for a seven-person Unity game. Models, UV layouts, map graphics and particle effects by William Mao.">
 <meta property="og:url" content="https://williamlog10.github.io/Human_Error/">
 <meta property="og:image" content="https://williamlog10.github.io/Human_Error/assets/office.jpg">
 <meta property="og:image:alt" content="The inspection office and its equipment in Human Error">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="case.css?v=2">
 <link rel="stylesheet" href="../site.css">
 <script defer src="../chapters.js?v=9"></script>
 <script defer src="../site.js?v=10"></script>
-<script defer src="case.js"></script>
+<script defer src="case.js?v=2"></script>
 </head>
 <body data-work="Human_Error">
 <main>
@@ -35,19 +35,21 @@
 </header>
 <section class="wrap block">
  <div class="row">
-  <div><div class="label">01 &nbsp; / &nbsp; Maya</div><h2>Three inspection stations</h2></div>
+  <div><div class="label">01 &nbsp; / &nbsp; Modeling &amp; UVs</div><h2>Three inspection stations</h2></div>
   <div class="switch" role="group" aria-label="Model view">
    <button data-view="solid" aria-pressed="false">Solid</button>
    <button data-view="edges" aria-pressed="true">Wireframe</button>
    <button data-view="uv" aria-pressed="false">UV layout</button>
+   <button data-view="unity" aria-pressed="false">In Unity</button>
   </div>
  </div>
  <div id="models" data-mode="edges">
   <figure data-model="scanner"><div><img src="assets/scanner-edges.png" alt="Meta scanner wireframe" width="880" height="880"></div><figcaption>Meta scanner <span>148 tris</span></figcaption></figure>
-  <figure data-model="pulse"><div><img src="assets/pulse-edges.png" alt="Heart rate monitor wireframe" width="880" height="880"></div><figcaption>Heart rate monitor <span>132 tris</span></figcaption></figure>
-  <figure data-model="transcript"><div><img src="assets/transcript-edges.png" alt="Transcript printer wireframe" width="880" height="880"></div><figcaption>Transcript printer <span>72 tris</span></figcaption></figure>
+  <figure data-model="medical"><div><img src="assets/medical-edges.png" alt="Medical analysis station wireframe" width="880" height="880"></div><figcaption>Medical analysis station <span>124 tris</span></figcaption></figure>
+  <figure data-model="terminal"><div><img src="assets/terminal-edges.png" alt="Transcript terminal wireframe" width="880" height="880"></div><figcaption>Transcript terminal <span>148 tris</span></figcaption></figure>
  </div>
- <p class="note">I used a deep hood, a tilted screen and a raised paper feed to give the machines distinct silhouettes. These studio renders, UVs and triangle counts come from my original Maya files, before the team’s final art pass.</p>
+ <p class="note">The scanner’s hood frames a recessed screen. On the left side of the office, the medical station tilts toward the player on a narrow pedestal. On the right, tall side panels flank the transcript terminal’s screen and two buttons.</p>
+ <p class="fine" id="view-note" aria-live="polite">The scanner is my original Maya model. The other two models come from the Unity scene and include their buttons.</p>
 </section>
 <section class="wrap block" id="failure">
  <div class="label">02 &nbsp; / &nbsp; Unity 6</div><h2>When the map goes dark</h2>

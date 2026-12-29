@@ -35,6 +35,9 @@ h2{font-size:clamp(33px,3.6vw,60px);margin:12px 0 30px}
 #models{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.7vw,32px)}
 #models figure>div{background:radial-gradient(at 50% 25%,#2c353b,#161a1e);padding:6%;border-radius:7px}
 #models[data-mode=uv] figure>div{background:#161e22}
+#models[data-mode=unity] figure>div{padding:0;overflow:hidden}
+#models[data-mode=unity] img{width:100%;aspect-ratio:1/1;object-fit:cover;image-rendering:pixelated}
+#models[data-mode=unity] figcaption span{display:none}
 figcaption,.layers{justify-content:space-between;margin-top:14px;gap:6px;flex-wrap:wrap;font-size:clamp(16px,1.3vw,21px);font-weight:600}
 .note{max-width:86ch;margin-top:25px}
 .demo,.textures,.credits{display:grid;grid-template-columns:1.85fr 1fr;gap:clamp(30px,4.5vw,90px);align-items:start}
@@ -84,7 +87,8 @@ h3{font-size:clamp(25px,2vw,34px);margin:0 0 14px}
  #models img{width:min(88%,350px);margin:auto}
  .row{margin-bottom:16px}
  .switch{width:100%}
- .switch button{flex:1;padding-inline:4px}
+ .switch button{flex:1 0 auto;padding-inline:3px;font-size:13px}
+ #models[data-mode=unity] img{aspect-ratio:16/9}
  figcaption,.layers{margin-top:10px}
  .note{margin-top:20px}
 }
