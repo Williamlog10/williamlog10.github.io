@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chen Qianyu · Character Shading in Unreal Engine</title>
+<meta name="description" content="An independent study of stylized hair highlights and cloth shading in Unreal Engine 5.7, tested against four views from Arknights: Endfield.">
+<link rel="stylesheet" href="case.css?v=8"><link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script src="../site.js?v=9" defer></script>
+<link rel="canonical" href="https://williamlog10.github.io/Chen_Shading/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="William Mao · Rendering Technical Artist">
+<meta property="og:title" content="Stylized Hair &amp; Cloth Shading | William Mao">
+<meta property="og:description" content="A UE5 study of Chen Qianyu from Arknights: Endfield. Compare head-relative highlights and cloth occlusion.">
+<meta property="og:url" content="https://williamlog10.github.io/Chen_Shading/">
+<meta property="og:image" content="https://williamlog10.github.io/Chen_Shading/assets/hero.jpg">
+<meta property="og:image:alt" content="Stylized Hair &amp; Cloth Shading | William Mao">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stylized Hair &amp; Cloth Shading | William Mao">
+<meta name="twitter:description" content="A UE5 study of Chen Qianyu from Arknights: Endfield. Compare head-relative highlights and cloth occlusion.">
+<meta name="twitter:image" content="https://williamlog10.github.io/Chen_Shading/assets/hero.jpg">
+</head><body data-work="Chen_Shading">
+<main>
+<section id="overview">
+<header class="wrap"><a class="brand screen" href="../index.html#work">All projects</a><a class="print" href="https://williamlog10.github.io/Chen_Shading/">William Mao · Portfolio</a>
+<nav><a href="#hair">Hair</a><a href="#cloth">Cloth</a><a href="#review">Four views</a><a href="Chen-Qianyu.pdf">PDF ↗</a></nav></header>
+<div class="hero">
+<img src="assets/hero.jpg" fetchpriority="high" alt="Final Unreal Engine portrait of Chen Qianyu with a narrow band of light across her fringe.">
+<div class="wrap cover">
+<div class="tag">Arknights: Endfield &nbsp;/&nbsp; Independent study</div>
+<h1>Chen<br><span>Qianyu</span></h1>
+<p>Stylized hair and cloth shading</p>
+<div class="spec">UE 5.7 &nbsp; / &nbsp; HLSL &nbsp; / &nbsp; Blender</div>
+<a class="screen watch" href="assets/Chen_Qianyu_Reel_25s.mp4" data-clip="Chen Qianyu / Demo reel" data-info="25 s · 1080p · 30 fps" data-start="0" aria-haspopup="dialog">Play demo reel <small>25 s</small></a><a class="screen hair-quick" href="assets/Hair_Axes_8s.mp4" data-clip="Chen Qianyu / Hair in motion" data-info="8 s · 1080p · 0.25× speed" data-start="0" aria-haspopup="dialog">Hair comparison <small>8 s</small></a></div><span class="stamp">UE &nbsp;·&nbsp; Final render</span></div>
+<div class="screen wrap timeline"><span>Jump to a shot</span><a class="" href="assets/Chen_Qianyu_Reel_25s.mp4" data-clip="Chen Qianyu / Idle" data-info="25 s · 1080p · 30 fps" data-start="0" aria-haspopup="dialog"><time>00:00</time>Idle</a><a class="" href="assets/Chen_Qianyu_Reel_25s.mp4" data-clip="Chen Qianyu / Hair" data-info="25 s · 1080p · 30 fps" data-start="4" aria-haspopup="dialog"><time>00:04</time>Hair</a><a class="" href="assets/Chen_Qianyu_Reel_25s.mp4" data-clip="Chen Qianyu / Cloth AO" data-info="25 s · 1080p · 30 fps" data-start="14" aria-haspopup="dialog"><time>00:14</time>Cloth AO</a><a class="" href="assets/Chen_Qianyu_Reel_25s.mp4" data-clip="Chen Qianyu / Four views" data-info="25 s · 1080p · 30 fps" data-start="22" aria-haspopup="dialog"><time>00:22</time>Four views</a></div>
+<div class="wrap intro">
+<div>
+<div class="tag">My role</div><h2>Building the first pass</h2>
+<p>I built the initial UE materials, broke down the shading in my game captures and reviewed the result in four poses. I used GGX and MatCap for fabric, parallax for the iris and a Kajiya–Kay highlight along the hair strands.</p><p>My initial hair shader gave me a broad sheen. In the game, a thin band of light broke into streaks across the fringe. The band needed to follow the head when it tilted, and the white skirt needed to keep its folds in shadow.</p>
+<p class="fine">The model, textures and animation come from Arknights: Endfield. My focus was recreating the shading in Unreal Engine.</p>
+</div>
+<div class="pair"><figure><img loading="lazy" src="assets/first.jpg" alt="Early UE face study with a soft, diffuse highlight"><figcaption>My first material pass</figcaption></figure><figure><img loading="lazy" src="assets/portrait.jpg" alt="Final UE portrait showing the sharper band"><figcaption>Final UE render</figcaption></figure><small>Development stages with different poses and lighting.</small></div>
+</div>
+<div class="wrap screen idle"><h3>Idle motion in Unreal Engine</h3><div><a class="" href="assets/Idle_level.mp4" data-clip="Level / Idle animation" data-info="8 s · 900p · 30 fps" data-start="0" aria-haspopup="dialog"><img loading="lazy" src="assets/idle-level.jpg" alt=""><span>Level<small>8 s</small></span></a><a class="" href="assets/Idle_weapon.mp4" data-clip="Weapon / Idle animation" data-info="6 s · 900p · 30 fps" data-start="0" aria-haspopup="dialog"><img loading="lazy" src="assets/idle-weapon.jpg" alt=""><span>Weapon<small>6 s</small></span></a><a class="" href="assets/Idle_ability.mp4" data-clip="Skill / Idle animation" data-info="6 s · 900p · 30 fps" data-start="0" aria-haspopup="dialog"><img loading="lazy" src="assets/idle-ability.jpg" alt=""><span>Skill<small>6 s</small></span></a></div><p class="fine">Watch the fringe as the head moves. The next section compares the same motion with two different highlight controls.</p></div><div class="wrap"><div class="print strip"><figure><img loading="lazy" src="assets/idle-level.jpg" alt=""><figcaption>Level · Idle<b>8 s</b></figcaption></figure><figure><img loading="lazy" src="assets/idle-weapon.jpg" alt=""><figcaption>Weapon · Idle<b>6 s</b></figcaption></figure><figure><img loading="lazy" src="assets/idle-ability.jpg" alt=""><figcaption>Skill · Idle<b>6 s</b></figcaption></figure></div></div>
+</section>
+<section id="hair" class="block"><div class="wrap">
+<div class="tag">01 &nbsp;/&nbsp; Hair shading</div>
+<h2>Where should the highlight sit?</h2>
+<p class="lead">Watch the bright streak above Chen’s eye as she lifts her head. With world axes the streak fades. With head axes it follows the part in her fringe.</p>
+<figure class="screen axis-motion">
+<video controls playsinline muted loop preload="none" style="width:100%;height:auto;aspect-ratio:16/9" poster="assets/hair-motion.jpg" src="assets/Hair_Axes_8s.mp4" aria-label="Hair highlights in motion. World axes on the left, head axes on the right. Skill and weapon poses at quarter speed."></video>
+<figcaption><div class="motion-cues" role="group" aria-label="Compare hair in motion" hidden><button type="button" data-motion="0" aria-pressed="true"><time>00:00</time> Skill</button><button type="button" data-motion="4" aria-pressed="false"><time>00:04</time> Weapon</button></div><a href="assets/Hair_Axes_8s.mp4" target="_blank" rel="noopener">Open MP4</a></figcaption>
+<p class="fine">Compare world axes on the left with head axes on the right at quarter speed. I kept the camera, lighting, animation frames and lookup texture identical in both Unreal captures.</p>
+</figure>
+<div class="twocol explain"><div>
+<h3>A frame that turns with the head</h3><p>The UE setup derives forward and right from the head and eye joints. The shader reconstructs up, then projects it onto the hair surface. This gives the highlight a direction that follows the pose.</p></div>
+<div class="code"><span>Hair shader &nbsp;/&nbsp; simplified HLSL</span><pre>float3 up = normalize(cross(headFwd, headRight));
+float3 radial = up - N * dot(N, up);</pre></div></div>
+<div class="toolbar"><h3>Highlight placement</h3><div class="choices screen" aria-label="Hair test view" role="group"><button data-pose="weapon" aria-pressed="true">Weapon</button><button data-pose="skill" aria-pressed="false">Skill</button></div></div>
+<div id="hairsets"></div>
+<p class="fine">In the final UE build I switched only the hair reference frame, keeping the pose and lookup texture fixed. Each score measures how closely the fringe brightness pattern matches the game reference. Higher is closer.</p>
+<div class="insight"><b>What changed</b><p>With head-relative axes, the streaks line up with the part in the fringe in both tilted poses. The lookup texture controls the shape of the bands. Switching axes moves them without repainting the texture.</p></div>
+</div></section>
+<section id="cloth" class="block"><div class="wrap">
+<div class="tag">02 &nbsp;/&nbsp; Cloth shading</div>
+<h2>Why the white skirt turned gray</h2>
+<p class="lead">The shadow under the green apron was too dark. The diffuse pass already read ambient occlusion from the blue channel of the parameter map. A second pass darkened the same folds again.</p>
+<div class="screen ao-pick" role="group" aria-label="Compare skirt occlusion">
+<button data-ao="both" aria-pressed="true">Side by side</button><button data-ao="double" aria-pressed="false">Double AO</button><button data-ao="single" aria-pressed="false">Single AO</button></div>
+<div class="pair clothgrid">
+<figure data-state="double"><img loading="lazy" src="assets/hem-Double.png" alt="A dark band under the metal clasp obscures the weave"><figcaption>Double AO <b>Legacy setting</b></figcaption></figure>
+<figure data-state="single"><img loading="lazy" src="assets/hem-Single.png" alt="The same shadow reveals the fabric pattern with one AO pass"><figcaption>Single AO <b>Final</b></figcaption></figure></div>
+<p class="fine">I restored the old <code>AO_Color</code> value in the final build for the double AO capture. The pose, camera, lighting and exposure stayed fixed.</p>
+<div class="twocol fix"><div><h3>Keeping one occlusion pass</h3><p>I kept the blue channel in the diffuse calculation and set <code>AO_Color</code> to white with zero alpha. This neutralized the second multiplier.</p></div>
+<div><h3>What to look for</h3><p>Follow the shadow just below the clasp. The diamond pattern is easier to read with one pass, and the apron still casts a distinct shadow along the hem.</p></div></div>
+<details class="screen clothref"><summary>See the full skirt against the game reference</summary><div class="pair"><figure><img loading="lazy" src="assets/cloth-game.jpg" alt="Game reference"><figcaption>Game reference · Level</figcaption></figure><figure><img loading="lazy" src="assets/cloth-ue.jpg" alt="Final UE skirt"><figcaption>Final UE render · Level</figcaption></figure></div></details>
+<div class="line"></div>
+<div class="twocol trial"><div><div class="tag">Separate test &nbsp;/&nbsp; Specular mask</div><h3>A change I left off</h3>
+<p>Using the diffuse light mask for cloth highlights helped the overhead view but hurt the front view. Across all four views, the errors nearly canceled out. I kept the original highlight mask.</p></div>
+<div><table><caption>Cloth RGB error · lower is better</caption><thead><tr><th>View</th><th>Original</th><th>Test</th></tr></thead><tbody>
+<tr><td>Level</td><td>5.22</td><td>5.51</td></tr><tr><td>Weapon</td><td>5.62</td><td>5.64</td></tr><tr><td>Equipment</td><td>5.16</td><td>5.08</td></tr><tr><td>Skill</td><td>6.16</td><td>5.94</td></tr></tbody></table></div></div>
+<details class="screen"><summary>Compare the two highlight masks on the apron</summary><div class="pair"><figure><img loading="lazy" src="assets/cloth-0.jpg" alt="Cloth lit with the original mask"><figcaption>Original mask · RS_PairLit 0</figcaption></figure><figure><img loading="lazy" src="assets/cloth-1.jpg" alt="Cloth lit with the test mask"><figcaption>Test mask · RS_PairLit 1</figcaption></figure></div></details>
+</div></section>
+<section id="review" class="block"><div class="wrap">
+<div class="tag">03 &nbsp;/&nbsp; Final calibration</div>
+<h2>Checking the result from four angles</h2>
+<p class="lead">Each UE capture uses a camera and idle pose matched to its reference. The weapon and skill views showed the largest gains in the final lighting and material pass.</p>
+<div class="reviewGrid">
+<div class="screen">
+<div class="wipe" style="--position:44%"><img loading="lazy" id="ue" src="assets/level-ue.jpg" alt="Final UE render"><img loading="lazy" id="game" src="assets/level-game.jpg" alt="In-game reference"><span class="left">Game</span><span class="right">Unreal</span><i></i><input type="range" min="0" max="100" value="44" aria-label="Percentage of game reference visible"></div>
+<div class="choices" role="group" aria-label="Select a camera view" id="views"></div>
+<p class="fine" id="look" aria-live="polite"></p></div>
+<div class="print" id="allviews"></div>
+<div class="numbers">
+<div class="result"><strong>7.44%</strong> <span>lower weighted<br>color error</span></div>
+<table><caption>Weighted character error · lower is better</caption>
+<thead><tr><th>View</th><th>Before tuning</th><th>Final</th></tr></thead>
+<tbody><tr><td>Level</td><td>23.79</td><td>23.05</td></tr><tr><td>Weapon</td><td>28.66</td><td>25.04</td></tr><tr><td>Equipment</td><td>17.61</td><td>17.39</td></tr><tr><td>Skill</td><td>25.33</td><td>22.82</td></tr></tbody>
+<tfoot><tr><td>Total</td><td>95.39</td><td>88.29</td></tr></tfoot></table>
+<p class="fine">Both columns measure UE against the same game references. The baseline is the start of the last tuning pass. Totals are rounded separately.</p>
+</div>
+<div class="method"><h3>What the score captures</h3>
+<p>At 1280 × 720, the test measures mean absolute RGB error inside each material mask. A 1.2 px blur and a 3 px inset reduce the influence of outlines. Face, hair, cloth and skin carry weights of 3, 2, 1.5 and 1. The sword and background are excluded.</p>
+<p>These four views also guided tuning. The score describes the fit to these stills. Motion, fine strands and new camera angles need separate checks.</p></div>
+</div>
+<footer><div><b>Credits</b><p>Independent rendering study of <em>Arknights: Endfield</em>. Character models, textures, animation and game captures belong to their respective rights holders.</p><p>I used Claude Code to add head axes and Codex to help compare animation frames and measure color differences.</p></div>
+<div><b>Technical references</b><p><a href="https://github.com/ShiyumeMeguri/RuriRipperImporter/tree/dfd3f78e64ba1cc23544691c9b8535ee173c823b/Game/Endfield/shader/Blender">Ruri Blender shaders</a> &nbsp;·&nbsp; <a href="https://github.com/etxp/endfield-rossi-toon">Rossi toon shading</a> &nbsp;·&nbsp; <a href="https://github.com/chris0214/Arknights-Endfield-MME-Shader/blob/main/docs/hair_controller_spec.md">MME hair controls</a></p><a class="screen" href="#overview">Back to top ↑</a></div></footer><a class="screen case-download" href="Chen-Qianyu.pdf">Open the four-page PDF ↗</a>
+</div></section></main>
+<dialog class="player" aria-labelledby="clipTitle">
+<div class="playerhead"><b id="clipTitle"></b><button type="button" aria-label="Close video">Close ×</button></div>
+<video controls muted playsinline preload="none"></video>
+<div class="under"><span></span><a target="_blank" rel="noopener">Open MP4 ↗</a></div>
+</dialog>
+<script src="../chapters.js?v=9"></script><script src="case.js?v=8"></script></body></html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy Shield · Substance 3D Designer to Unreal Engine</title>
+<meta name="description" content="A procedural honeycomb shield, from the original Substance 3D Designer graph to hit reactions and fracture in Unreal Engine 5.6.">
+<link rel="stylesheet" href="case.css"><script defer src="trace.js"></script><script defer src="../chapters.js?v=9"></script><script defer src="case.js?v=7"></script><link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script src="../site.js?v=9" defer></script>
+<link rel="canonical" href="https://williamlog10.github.io/Shield_Case/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="William Mao · Rendering Technical Artist">
+<meta property="og:title" content="Energy Shield | William Mao">
+<meta property="og:description" content="A Substance 3D Designer honeycomb becomes a reactive energy shield in Unreal Engine.">
+<meta property="og:url" content="https://williamlog10.github.io/Shield_Case/">
+<meta property="og:image" content="https://williamlog10.github.io/Shield_Case/assets/cover.png">
+<meta property="og:image:alt" content="Energy Shield | William Mao">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Energy Shield | William Mao">
+<meta name="twitter:description" content="A Substance 3D Designer honeycomb becomes a reactive energy shield in Unreal Engine.">
+<meta name="twitter:image" content="https://williamlog10.github.io/Shield_Case/assets/cover.png">
+</head>
+<body data-work="Shield_Case"><main>
+<section id="overview" class="page">
+<header class="wrap"><a class="brand screen" href="../index.html#work">All projects</a><a class="print" href="https://williamlog10.github.io/Shield_Case/">William Mao · Portfolio</a>
+<nav><a href="#source">Designer</a><a href="#masks">Masks</a><a href="#fracture">Fracture</a><a href="#width">Width</a><a href="#motion">Playback</a><a href="Energy-Shield.pdf">PDF ↗</a></nav><span class="print">MATERIALS & SHADERS &nbsp; / &nbsp; 01 OF 03</span></header>
+<div class="hero">
+<img src="assets/cover.png" alt="A glowing amber shield fractured across several rows of hexagonal cells.">
+<div class="wrap"><div class="tag">Materials &amp; Shaders</div>
+<h1>Energy <br>Shield</h1>
+<p>Substance 3D Designer <span>→</span> Unreal Engine 5.6</p>
+<a class="cta screen" href="#motion" id="watch"><i></i> Play UE capture <span>9 s</span></a>
+</div></div>
+<div class="wrap">
+<article id="source" class="grid">
+<div><div class="tag">01 &nbsp; / &nbsp; Original graph</div><h2>One control, <br>many cells</h2>
+<p>I built the honeycomb in Substance 3D Designer. I wanted to change how many cells lit up while keeping the grid in place. Raising <b>Color random</b> lights up more cells.</p>
+<p class="screen note">The graph, slider and preview come from the same screen recording. <a href="assets/source.jpg" target="_blank" rel="noopener">View the original workspace ↗</a></p></div>
+<figure class="screen"><video id="designer" aria-label="Designer graph, Color random slider and honeycomb preview" controls playsinline muted preload="none" poster="assets/designer.jpg" src="assets/designer.mp4"></video>
+<div class="transport" hidden><button id="toggle" aria-controls="designer">▶ Play</button><input type="range" min="0" max="149" value="0" step="1" aria-label="Designer recording frame" id="scrub"><span id="time">0.0 s</span><a href="assets/designer.mp4" target="_blank" rel="noopener">Full clip ↗</a></div></figure>
+<figure class="print graph"><img loading="lazy" src="assets/graph.jpg" alt="Original node graph"><div><img loading="lazy" src="assets/low.jpg" alt="Few bright cells"><img loading="lazy" src="assets/high.jpg" alt="Many bright cells"></div><figcaption>Color random &nbsp; / &nbsp; 0.00 → 0.69</figcaption></figure>
+</article>
+<article id="masks" class="export">
+<figure><img loading="lazy" class="print" src="assets/export-nodes.png" alt="Designer export nodes for T_Shield_Mask"><a class="screen" href="assets/export-nodes.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/export-nodes.png" alt="Designer nodes for rim distance, random cell values and radial fill feeding RGBA Merge and T_Shield_Mask"></a>
+<figcaption><b>Designer &nbsp; / &nbsp; Export branch</b><span class="screen">Enlarge ↗</span></figcaption></figure>
+<div><div class="tag">02 &nbsp; / &nbsp; Texture export</div><h2>Pack three signals into RGB</h2>
+<p>The Unreal material needs to know where each cell ends, when it lights up and how far the glow travels. A branch in a copy of my graph packs those signals into <b>T_Shield_Mask</b>.</p>
+<dl><dt>R</dt><dd>Distance (5) → Invert <small>Keep a narrow rim inside each cell.</small></dd>
+<dt>G</dt><dd>Flood Fill to Random Grayscale <small>Assign one value to the whole cell.</small></dd>
+<dt>B</dt><dd>Distance (13) <small>Extend the gradient to the center.</small></dd></dl></div></article>
+</div></section>
+<section id="break" class="page"><div class="wrap">
+<div class="print topline"><span>Energy Shield &nbsp; / &nbsp; Mask behavior</span><span>02 of 03</span></div>
+<article id="channels"><div class="tag">03 &nbsp; / &nbsp; Unreal material</div>
+<h2>Give each cell its own timing</h2>
+<p class="lead">A second output takes the cracks from the graph before random selection, so every cell has a pattern to reveal. Unreal reads both 1024 × 1024 textures as linear masks with sRGB off.</p>
+<div class="grid screen explorer">
+<div>
+<div class="mini">Select a texture channel</div>
+<div class="options" role="group" aria-label="Texture channel">
+<button data-map="rgb" aria-pressed="true"><img loading="lazy" src="assets/rgb.png" alt="">RGB</button>
+<button data-map="r" aria-pressed="false"><img loading="lazy" src="assets/r.png" alt="">R</button>
+<button data-map="g" aria-pressed="false"><img loading="lazy" src="assets/g.png" alt="">G</button>
+<button data-map="b" aria-pressed="false"><img loading="lazy" src="assets/b.png" alt="">B</button>
+<button data-map="cracks" aria-pressed="false"><img loading="lazy" src="assets/cracks.png" alt="">Cracks</button></div>
+<div aria-live="polite" class="desc"><h3 id="mapName">Three signals in one texture</h3><p id="mapUse">Red keeps the gaps dark. Green sets the order in which cells light up. Blue makes the glow spread from each center to its rim.</p></div>
+
+</div>
+<figure><a id="fullMap" href="assets/rgb.png" target="_blank" rel="noopener"><img loading="lazy" id="map" src="assets/rgb.png" alt="Packed RGB mask"></a><figcaption><b id="mapLabel">Packed RGB</b> <span>Open full map ↗</span></figcaption></figure>
+</div>
+<div class="print strip"><figure><img loading="lazy" src="assets/rgb.png" alt=""><figcaption>Packed RGB</figcaption></figure><figure><img loading="lazy" src="assets/r.png" alt=""><figcaption>R · Rim</figcaption></figure><figure><img loading="lazy" src="assets/g.png" alt=""><figcaption>G · Cell order</figcaption></figure><figure><img loading="lazy" src="assets/b.png" alt=""><figcaption>B · Radial fill</figcaption></figure><figure><img loading="lazy" src="assets/cracks.png" alt=""><figcaption>Crack map</figcaption></figure></div>
+<div class="charge"><div><h3>Charging the shield</h3><p>Red separates the cells. The fill threshold combines <b>70% green</b> for cell order with <b>30% blue</b> for the center-to-edge sweep. The rim stays visible before the core lights up.</p></div>
+<div class="stages"><figure><img loading="lazy" src="assets/charge000.jpg" alt="Shield at 0% charge"><figcaption>0%</figcaption></figure><figure><img loading="lazy" src="assets/charge050.jpg" alt="Shield at 50% charge"><figcaption>50%</figcaption></figure><figure><img loading="lazy" src="assets/charge100.jpg" alt="Shield at 100% charge"><figcaption>100%</figcaption></figure></div></div>
+</article>
+<article id="fracture"><div class="tag">04 &nbsp; / &nbsp; Fracture study</div>
+<h2>Carry the impact across cells</h2>
+<p class="lead">The first pass looked too regular. My eye followed the repeating hexagons instead of the impact. I wanted the cracks to lead back to a single point.</p>
+<div class="tri">
+<figure><img loading="lazy" src="assets/fracture0.jpg" alt="Similar bright fractures repeat inside each hexagon"><h3><em>01</em> Repetition</h3><p>The same sharp angles and similar brightness give every cell equal weight.</p></figure>
+<figure><img loading="lazy" src="assets/fracture1.jpg" alt="Finer local cracks vary in angle and brightness"><h3><em>02</em> Variation</h3><p>Rotation, warping and staggered timing break up the pattern. Each crack still ends at a rim.</p></figure>
+<figure><img loading="lazy" src="assets/fracture2.jpg" alt="Long bright branches radiate from one impact point"><h3><em>03</em> Direction</h3><p>Four main cracks grow from the hit in UV0. The smaller Designer cracks stay inside the cells.</p></figure>
+</div><div class="note">Frame 149 in three UE captures at 30 fps. The first two use Sequencer. The final version runs on Blueprint events.</div>
+<details class="screen closeup"><summary>Watch the fracture at half speed &nbsp; / &nbsp; 0.5×</summary><video id="close" src="assets/slow.mp4" preload="none" muted playsinline controls poster="assets/action149.jpg" aria-label="Shield shattering at half speed"></video></details>
+</article>
+</div></section>
+<section id="controls" class="page"><div class="wrap">
+<div class="print topline"><span>Energy Shield &nbsp; / &nbsp; Unreal Engine 5.6</span><span>03 of 03</span></div>
+<article id="width"><div class="tag">05 &nbsp; / &nbsp; Material instance</div>
+<h2>Isolate the main cracks</h2>
+<p class="lead">At the same point in the break, reducing <b>MainWidth</b> thins the bright paths across the shield. The fine cracks inside each cell keep their shape.</p>
+<div class="screen widthrow">
+<div><video id="widthVideo" src="assets/width.mp4" poster="assets/width.jpg" preload="none" playsinline muted controls aria-label="Unreal material instance width sweep, from 1.00 down to 0.06 and back"></video>
+<div class="transport" id="widthBar" hidden><button id="widthPlay" aria-controls="widthVideo">▶ Play</button><input type="range" min="0" max="149" value="0" step="1" aria-label="Crack width recording frame" id="widthSeek"><span id="widthTime">0.0 s</span><a href="assets/width.mp4" target="_blank" rel="noopener">Full clip ↗</a></div></div>
+<div><div class="mini">Compare recorded frames</div><div class="stops">
+<button data-width="10" aria-pressed="true">Default <b>1.00</b></button><button data-width="60" aria-pressed="false">Narrow <b>0.06</b></button><button data-width="135" aria-pressed="false">Reset <b>1.00</b></button></div>
+<p class="note">The curve tracks values read from the dynamic material instance on every frame of this five-second UE capture.</p>
+</div></div>
+<div class="print widths"><figure><img loading="lazy" src="assets/w0010.jpg" alt="Wide glowing branches"><figcaption>Default <b>MainWidth &nbsp; 1.00</b></figcaption></figure><figure><img loading="lazy" src="assets/w0060.jpg" alt="Narrower lines with the same underlying cracks"><figcaption>Narrow <b>MainWidth &nbsp; 0.06</b></figcaption></figure></div>
+<p class="note"><b>150 frames, fixed</b> &nbsp; / &nbsp; HitPhase 0.329 &nbsp; · &nbsp; MainReach 1.00 &nbsp; · &nbsp; MainGlow 1.00 &nbsp; · &nbsp; Camera and hit UV locked</p>
+</article>
+<article id="motion"><div class="tag">06 &nbsp; / &nbsp; Blueprint playback</div>
+<h2>One shield, four responses</h2>
+<p class="lead">UV1 stores each cell’s center so its vertices move together. A Blueprint sends the hit position and animation phase to a dynamic material instance.</p>
+<div class="screen monitor">
+<div><video id="player" aria-label="Light hit, heavy hit, break and restore in Unreal Engine" controls playsinline muted preload="none" poster="assets/start.jpg" src="assets/controller.mp4"></video>
+<div class="readout"><b id="state">Ready</b><span id="frame">Frame 000</span><span id="uv">UV —</span><span id="phase">Phase —</span></div></div>
+<div class="markers"><div class="mini">Play from an event</div>
+<button data-f="15" aria-pressed="false"><em>01</em><span>Light hit<small>A short local ripple</small></span><i></i></button><button data-f="58" aria-pressed="false"><em>02</em><span>Heavy hit<small>A dent and a wider rebound</small></span><i></i></button><button data-f="123" aria-pressed="false"><em>03</em><span>Break<small>Cracks spread, then cells scatter</small></span><i></i></button><button data-f="209" aria-pressed="false"><em>04</em><span>Restore<small>Cells return from the last hit</small></span><i></i></button></div></div>
+<div class="print four"><figure><img loading="lazy" src="assets/action21.jpg" alt=""><h3>Light hit</h3><p>Local ripple</p></figure><figure><img loading="lazy" src="assets/action72.jpg" alt=""><h3>Heavy hit</h3><p>Dent and rebound</p></figure><figure><img loading="lazy" src="assets/action177.jpg" alt=""><h3>Break</h3><p>Outward scatter</p></figure><figure><img loading="lazy" src="assets/action220.jpg" alt=""><h3>Restore</h3><p>Return from the hit</p></figure></div>
+<p class="note"><b>UE 5.6.1 game capture</b> &nbsp; / &nbsp; 255 frames at 30 fps. One hit at a time, with preset UVs. The demo has no collision detection.</p>
+</article>
+<article class="credits"><div><div class="tag">My contribution</div><p>I built the original Designer graph, defined three hit responses and directed the changes to crack shape and scale.</p></div>
+<div><div class="tag">Code</div><p>I used AI to refine the material and Blueprint logic for hit responses.</p></div></article>
+<footer class="screen"><a href="#overview">↑ &nbsp; Back to top</a><a href="Energy-Shield.pdf">Three-page PDF ↗</a></footer>
+</div></section>
+</main></body></html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Floating Island · William Mao</title>
+<meta name="description" content="An olive tree grows through a broken generator. William Mao’s workflow for combining assets, weathering surfaces and lighting a floating island in Unreal Engine.">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../study.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="island.css">
+<script defer src="../site.js?v=9"></script><script defer src="../chapters.js?v=9"></script><script defer src="island.js?v=7"></script>
+
+<link rel="canonical" href="https://williamlog10.github.io/Environment_Art/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="William Mao · Rendering Technical Artist">
+<meta property="og:title" content="The Floating Island | William Mao">
+<meta property="og:description" content="An Unreal Engine environment study from graybox to atmospheric lighting and final color.">
+<meta property="og:url" content="https://williamlog10.github.io/Environment_Art/">
+<meta property="og:image" content="https://williamlog10.github.io/Environment_Art/island-wide.jpg">
+<meta property="og:image:alt" content="The Floating Island | William Mao">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Floating Island | William Mao">
+<meta name="twitter:description" content="An Unreal Engine environment study from graybox to atmospheric lighting and final color.">
+<meta name="twitter:image" content="https://williamlog10.github.io/Environment_Art/island-wide.jpg">
+</head>
+<body data-work="Environment_Art">
+<main>
+<small>Environment art &nbsp; / &nbsp; Unreal Engine 5.6</small>
+<h1>The Floating Island</h1>
+<div class="head"><p>Through an airship window, six tethered machines frame an olive tree growing through a broken generator.</p><a href="Floating_Island_20s.mp4">Open film &nbsp; 00:20 ↗</a></div>
+<video id="film" class="hero" muted playsinline controls preload="none" poster="window.jpg" src="Floating_Island_20s.mp4" aria-label="The Floating Island, a 20-second Unreal Engine film"></video>
+<div class="cuts" role="group" aria-label="Jump to a shot">
+<button data-time="0"><span>00:00</span>Window</button>
+<button data-time="4"><span>00:04</span>Machine</button>
+<button data-time="8"><span>00:08</span>Ring</button>
+<button data-time="13"><span>00:13</span>Engine</button>
+<button data-time="16.5"><span>00:16.5</span>Island</button>
+</div>
+<div class="role"><small>My role</small><p>I took the scene from graybox to final lighting in Unreal Engine. I combined custom assets and models from Fab, adjusted their materials and composed the shot around the tree and the broken generator.</p></div>
+<section id="assembly">
+<small>01 &nbsp; / &nbsp; Environment assembly</small>
+<div class="head"><h2>From graybox to final scene</h2>
+<div class="tabs" role="group" id="angle" aria-label="Composition to compare"><button aria-pressed="true">Silhouette</button><button aria-pressed="false">Tree</button><button aria-pressed="false">Window</button></div></div>
+<p>One shape anchors each layer of the shot. The window frames the foreground, the tree fills the middle distance and smaller islands fade into the clouds.</p>
+<div id="timeline" role="group" aria-label="Choose a production stage">
+<button aria-pressed="true"><img src="build-0-0.jpg" alt=""><span>Graybox</span></button>
+<button aria-pressed="false"><img src="build-0-1.jpg" alt=""><span>Assembly</span></button>
+<button aria-pressed="false"><img src="build-0-2.jpg" alt=""><span>Final scene</span></button>
+</div>
+<figure><a class="full" href="build-0-0.jpg"><img id="stage" width="1600" height="800" src="build-0-0.jpg" alt="Simple masses establish a floating platform, a tree and six hovering objects"></a></figure>
+<p id="decision" aria-live="polite">A flat platform sets the horizon for the tree. Simple shapes around the edge test the spacing of the six machines.</p>
+<p class="fine" id="source">The same camera position and field of view across three saved Unreal levels.</p>
+</section>
+<section id="assets">
+<small>02 &nbsp; / &nbsp; Maya + Substance 3D Painter</small>
+<div class="head"><h2>Matching the metalwork</h2>
+<div role="group" aria-label="Show model and texture set" class="tabs" id="models"><button aria-pressed="true">Hover unit</button><button aria-pressed="false">Steel frame</button></div></div>
+<div class="asset">
+<figure><a href="buoy.jpg" class="full"><img src="buoy.jpg" width="2250" height="1350" id="mesh" alt="Maya hover unit with smooth shading, wireframe and worn paint"></a>
+<figcaption class="thirds"><span>Shaded</span><span>Wireframe</span><span>Textured</span></figcaption></figure>
+<div class="asset-info"><small id="count">Surface study &nbsp; / &nbsp; 01</small>
+<h3 id="item">Hover unit</h3>
+<p id="note" aria-live="polite">Faded enamel breaks up the broad metal shell. The lighter rim catches the sky and separates the cap from the body as the machine turns.</p>
+<div class="maps">
+<figure><a href="Buoy-BC.jpg"><img src="Buoy-BC.jpg" alt="Hover unit base color texture"></a><figcaption>Base color</figcaption></figure>
+<figure><a href="Buoy-N.jpg"><img src="Buoy-N.jpg" alt="Hover unit tangent-space normal texture"></a><figcaption>Normal</figcaption></figure>
+<figure><a href="Buoy-ORM.jpg"><img src="Buoy-ORM.jpg" alt="Hover unit occlusion, roughness and metallic texture"></a><figcaption>ORM</figcaption></figure>
+</div>
+<div class="fine">Painter export · 2048 × 2048<br>R &nbsp; Occlusion &nbsp; / &nbsp; G &nbsp; Roughness &nbsp; / &nbsp; B &nbsp; Metallic</div>
+</div></div>
+<p class="fine">These two examples pair meshes exported from Maya with their Painter texture sets. Select a map to see the full texture, including the padding around the UV islands.</p>
+</section>
+<section id="lighting">
+<small>03 &nbsp; / &nbsp; Lighting breakdown</small>
+<h2>Following the broken ring</h2>
+<p>From the airship, the copper ring almost disappears against the bark. Separate lighting channels let me catch the windings and leaves while keeping the trunk in shadow.</p>
+<div class="light-layout">
+<figure><a href="s0-3.jpg" class="full"><img loading="lazy" width="1600" height="800" id="light" src="s0-3.jpg" alt="The complete ring lighting with a soft fill on the vines"></a></figure>
+<div id="steps" aria-label="Cumulative lighting passes" role="group">
+<button aria-pressed="false"><i>00</i><span>Scene light<small>Tree, sky and ground</small></span></button>
+<button aria-pressed="false"><i>01</i><span>Left arc<small>Two lights trace the upper curve</small></span></button>
+<button aria-pressed="false"><i>02</i><span>Broken edge<small>Two more catch the cut wires</small></span></button>
+<button aria-pressed="true"><i>03</i><span>Vines and power cell<small>Soft fill brings out the leaves</small></span></button>
+</div></div>
+<p class="fine">Each step adds lights to the same view. All five lights move with the island.</p>
+</section>
+<section id="grading">
+<small>04 &nbsp; / &nbsp; Post-processing</small>
+<div class="head"><h2>Three color studies</h2>
+<div role="group" class="tabs" aria-label="Compare camera views" id="views"><button aria-pressed="true">Island</button><button aria-pressed="false">Window</button><button aria-pressed="false">Ring</button></div></div>
+<figure><a href="s1-4.jpg" class="full"><img loading="lazy" width="1600" height="800" id="grade" src="s1-4.jpg" alt="Floating island with the warm Amber grade"></a></figure>
+<div id="looks" role="group" aria-label="Choose a color grade">
+<button aria-pressed="true"><img src="s1-4.jpg" loading="lazy" alt=""><span>Amber<small>LUT 01 · 40%</small></span></button>
+<button aria-pressed="false"><img src="s1-5.jpg" loading="lazy" alt=""><span>Silver<small>LUT 02 · 22%</small></span></button>
+<button aria-pressed="false"><img src="s1-6.jpg" loading="lazy" alt=""><span>Dusk<small>LUT 03 · 24%</small></span></button>
+</div>
+<p id="why" aria-live="polite">The film uses Amber. Warm highlights link the foliage to the copper ring, while the cool engine plume stays distinct below the rock.</p>
+<p class="fine">These are Unreal Engine captures. The lights stay fixed across grades. Each preset pairs one of my original lookup tables with its own white balance, contrast and bloom. Percentages show LUT intensity.</p>
+</section>
+<section id="motion">
+<small>05 &nbsp; / &nbsp; Final scene</small>
+<h2>Bringing the island to life</h2>
+<p>The island rises and falls slowly against the fixed window. The crown moves in smaller waves, and the vine-covered cables follow the hovering machines.</p>
+<div class="pair"><figure><video controls muted playsinline preload="none" poster="canopy-still.jpg" src="Canopy.mp4" aria-label="Wind moving across the olive canopy"></video><figcaption>Wind through the canopy &nbsp; / &nbsp; 04 s</figcaption></figure>
+<figure><video controls muted playsinline preload="none" poster="cables-still.jpg" src="Tethers.mp4" aria-label="Hovering machine with attached cables and vines"></video><figcaption>Moving tethers &nbsp; / &nbsp; 04 s</figcaption></figure></div>
+<a class="replay" href="#film">Back to the finished film ↑</a>
+</section>
+<p class="credit"><strong>Credits</strong> &nbsp; Selected props from Fab. Rock textures from Poly Haven (CC0) &nbsp; <a href="https://polyhaven.com/a/rock_face">Rock Face ↗</a> &nbsp; <a href="https://polyhaven.com/a/rock_05">Rock 05 ↗</a>. I used AI to refine the scene animation scripts.</p>
+</main></body></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>William Mao — Rendering Technical Artist</title>
+<meta name="description" content="William Mao’s technical art portfolio. Explore character shaders, real-time grass rendering, procedural materials, Unreal Engine tools and environment art.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="site.css">
+<script defer src="chapters.js?v=9"></script><script defer src="site.js?v=9"></script>
+
+<link rel="canonical" href="https://williamlog10.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="William Mao · Rendering Technical Artist">
+<meta property="og:title" content="William Mao | Rendering Technical Artist">
+<meta property="og:description" content="Real-time character shading, grass rendering, artist tools and environment art. RPI 2028. Seeking a Summer 2027 internship.">
+<meta property="og:url" content="https://williamlog10.github.io/">
+<meta property="og:image" content="https://williamlog10.github.io/Chen_Shading/assets/hero.jpg">
+<meta property="og:image:alt" content="William Mao | Rendering Technical Artist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="William Mao | Rendering Technical Artist">
+<meta name="twitter:description" content="Real-time character shading, grass rendering, artist tools and environment art. RPI 2028. Seeking a Summer 2027 internship.">
+<meta name="twitter:image" content="https://williamlog10.github.io/Chen_Shading/assets/hero.jpg">
+</head>
+<body data-work="home">
+<main>
+<section class="showcase" aria-label="Featured projects" aria-roledescription="carousel">
+ <div class="scene" data-scene="0"><img src="Chen_Shading/assets/hero.jpg" fetchpriority="high" alt="Chen Qianyu in the final Unreal Engine character study"></div>
+ <div class="scene" data-scene="1" hidden><img data-src="Grass_Land/assets/r2-7.jpg" alt="The setting sun over grass on Amber Ridge"></div>
+ <div class="scene" data-scene="2" hidden><img data-src="Shield_Case/assets/cover.png" alt="Glowing amber cells of an energy shield"></div>
+ <div class="frame showcase-inner">
+  <div id="feature" data-slide="0" aria-live="polite" aria-atomic="true">
+   <div class="kicker"><span>Character shading</span></div>
+   <h1>Stylized Hair &amp; Cloth Shading</h1>
+   <p>Recreating Chen Qianyu’s hair highlights and fabric folds from <em>Arknights: Endfield</em> in Unreal Engine 5.7.</p>
+   <div class="actions">
+    <a class="primary" href="Chen_Shading/assets/Chen_Qianyu_Reel_25s.mp4" data-watch="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8Z" fill="currentColor"/></svg>Play reel <span>0:25</span></a>
+    <a class="explore" href="Chen_Shading/index.html">View case study <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13m-6-6 6 6-6 6"/></svg></a>
+   </div>
+  </div>
+  <div class="slidebar">
+   <div class="step">
+    <button aria-label="Previous featured project" class="prev"><svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg></button>
+    <button aria-label="Next featured project" class="next"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <span class="count" aria-hidden="true"><b>01</b><i></i>03</span>
+   </div>
+   <div class="thumbs" aria-label="Choose a featured project" role="group"></div>
+  </div>
+ </div>
+</section>
+<section id="work" class="frame collection">
+ <div class="shelf"><h2>Selected work</h2>
+  <div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-group="all">All</button><button aria-pressed="false" data-group="render">Rendering</button><button aria-pressed="false" data-group="material">Materials</button><button aria-pressed="false" data-group="tool">UE Tools</button><button aria-pressed="false" data-group="art">Environment</button></div>
+ </div>
+ <div id="work-grid"></div>
+ <noscript><a href="Chen_Shading/index.html">Chen Qianyu</a> · <a href="Grass_Land/index.html">Grass Land</a> · <a href="Shield_Case/index.html">Energy Shield</a> · <a href="Materials/index.html">Materials &amp; Shaders</a> · <a href="UE_Tools/index.html">UE Tools</a> · <a href="Environment_Art/index.html">Environment Art</a></noscript>
+</section>
+<section id="about" class="frame bio">
+ <div><span class="kicker">About</span><h2>Rendering<br>Technical Artist</h2></div>
+ <div><p class="availability">I’m William Mao, a student at Rensselaer Polytechnic Institute (RPI) pursuing a B.S. in Games and Simulation Arts and Sciences (GSAS). I expect to graduate in 2028. I’m looking for a <b>Summer 2027 rendering or technical art internship</b>.</p>
+ <p>I work on real-time shading, graphics and tools for artists. My character studies start with a visual reference. For large scenes, I use controlled comparisons to find where the renderer spends time.</p>
+ <p>I also build Unreal Engine tools that let artists try different layouts, reproduce a result and adjust materials in place. In <a href="Environment_Art/index.html"><u>The Floating Island</u></a>, I combine assets from several sources and use materials and lighting to guide the eye through the scene.</p>
+ <a class="explore" href="William-Mao-Resume.pdf">View resume (PDF)</a></div>
+</section>
+</main>
+</body></html>
