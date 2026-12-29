@@ -1,6 +1,9 @@
 // Seek only after the requested time is available. Some hosts answer range
 // requests with the entire file. Cache one local copy per requested clip.
 const ChapterVideo = (() => {
+  // The published Pages host serves 206 responses. Use the native media
+  // pipeline there so playback can start before the full clip downloads.
+  const supportsRanges = location.hostname === 'williamlog10.github.io'
   const copies = new Map(), jobs = new WeakMap()
   function trim() {
     // Retain active sources and at most two reusable clips per page.
@@ -61,7 +64,7 @@ const ChapterVideo = (() => {
     try {
       let target = src
       if (location.protocol !== 'file:' &&
-          (copies.has(src) || video.src !== src || !available(video, time))) {
+          (copies.has(src) || (!supportsRanges && (video.src !== src || !available(video, time))))) {
         trim()
         target = await copy(src).catch(() => src)
         if (signal.aborted) return
@@ -94,7 +97,7 @@ const ChapterVideo = (() => {
     const v = event.target
     if (!(v instanceof HTMLVideoElement) || !v.hasAttribute('src') ||
         v.hasAttribute('aria-busy') || !/^https?:/.test(v.src) || attempted.has(v)) return
-    if (event.type === 'play' && !appleMobile) return
+    if (event.type === 'play' && (supportsRanges || !appleMobile)) return
     if (event.type === 'error' && !v.dataset.started && v.preload !== 'none') return
     attempted.add(v)
     const src = v.src, t = v.currentTime || 0
