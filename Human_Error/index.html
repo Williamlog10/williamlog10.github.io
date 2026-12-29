@@ -15,11 +15,11 @@
 <meta property="og:image" content="https://williamlog10.github.io/Human_Error/assets/office.jpg">
 <meta property="og:image:alt" content="The inspection office and its equipment in Human Error">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="case.css?v=2">
+<link rel="stylesheet" href="case.css?v=3">
 <link rel="stylesheet" href="../site.css">
 <script defer src="../chapters.js?v=9"></script>
 <script defer src="../site.js?v=10"></script>
-<script defer src="case.js?v=2"></script>
+<script defer src="case.js?v=3"></script>
 </head>
 <body data-work="Human_Error">
 <main>
@@ -65,7 +65,7 @@
    <h3>A signal across the room</h3>
    <p id="description">The map goes blank and a small light turns red. Smoke rises above the screen, so you can spot the broken machine from another station. Once the repair is complete, the smoke clears. Restarting the station brings the map back.</p>
    <figure class="strip"><img src="assets/smoke.png" loading="lazy" width="512" height="128" alt="Four pixel art smoke sprites shrinking from left to right"><figcaption>Smoke sprite sheet <span>512 × 128 px</span></figcaption></figure>
-   <p>I drew four progressively smaller puffs and set up the particle effect in Unity. All five stations use it. The team’s gameplay code starts and stops emission as the station changes state.</p>
+   <p>I drew four progressively smaller puffs and set up the effect in a Unity scene. A teammate connected my sprites to the shared smoke prefab used by all five stations. <a class="jump" href="#handoff">See the handoff ↓</a></p>
   </div>
  </div>
 </section>
@@ -84,10 +84,56 @@
  </div>
  <p class="note">I drew the map, city icons and position marker on separate layers. Toggle the icons to see the original artwork. In the game, the team paired the map with a live city readout and revised the marker for the green display.</p>
 </section>
+<section class="wrap block production" id="handoff" aria-labelledby="handoff-title">
+ <div class="label">04 &nbsp; / &nbsp; Team production</div>
+ <h2 id="handoff-title">From task to working scanner</h2>
+ <p class="note">I built the Meta Scanner housing for the team’s inspection game. A teammate brought it into Unity. A month later, my smoke sprites gave the same machine a visible failure signal.</p>
+ <div class="assignment">
+  <div class="record"><strong>Notion</strong> <span>From my archived task board</span></div>
+  <dl>
+   <div><dt>Task</dt><dd>Meta Scanner</dd></div>
+   <div><dt>Type</dt><dd>Station</dd></div>
+   <div><dt>Assigned to</dt><dd>William Mao</dd></div>
+   <div><dt>Priority</dt><dd>High</dd></div>
+   <div><dt>Schedule</dt><dd>Week 3</dd></div>
+  </dl>
+ </div>
+ <div class="delivery">
+  <div>
+   <h3>Who delivered what</h3>
+   <ol class="events">
+    <li><small>Feb 3–4, 2026 &nbsp; / &nbsp; My model</small>
+     <p>I exported the first housing from Blender and worked on the mesh and UVs in Maya. The hood frames the display, with a ledge below for the status light.</p></li>
+    <li><small>Feb 8 &nbsp; / &nbsp; Team · Perforce 98511</small>
+     <p>A teammate added the scanner model and its first Unity prefab to the shared project. The team’s version has a flatter ledge than my early export.</p></li>
+    <li><small>Mar 8–11 &nbsp; / &nbsp; My work · Perforce 100165, 100426</small>
+     <p>I submitted the first smoke effect in the test scene, then updated it to use my four-frame sprite sheet, <code>Smoke1.png</code>.</p></li>
+    <li><small>Mar 11 &nbsp; / &nbsp; Team · Perforce 100458</small>
+     <p>A teammate linked all four sprites to <code>RepairSmoke</code>. The scanner already used that prefab, so it picked up the new effect without a separate copy.</p></li>
+   </ol>
+  </div>
+  <div class="review">
+   <div class="switch" role="group" aria-label="Inspect scanner delivery">
+    <button data-stage="obj" aria-pressed="false">First OBJ</button>
+    <button data-stage="maya" aria-pressed="false">Maya</button>
+    <button data-stage="team" aria-pressed="false">Team mesh</button>
+    <button data-stage="play" aria-pressed="true">Unity · 0:13</button>
+   </div>
+   <div class="proof">
+    <img hidden src="assets/scanner-obj.png" alt="Early Blender export with a sloped ledge" width="780" height="780" loading="lazy" data-proof="obj">
+    <img hidden src="assets/scanner.png" alt="My Maya version of the scanner housing" width="880" height="880" loading="lazy" data-proof="maya">
+    <img hidden src="assets/scanner-team.png" alt="Shared Unity project mesh with a flatter ledge" width="780" height="780" loading="lazy" data-proof="team">
+    <video data-proof="play" controls playsinline muted preload="metadata" src="assets/scanner-check.mp4" poster="assets/scanner-on.jpg" width="960" height="540" aria-label="Meta Scanner displays a game character’s details, then breaks and emits smoke"></video>
+   </div>
+   <p class="fine" id="stage-caption" aria-live="polite">Unity Play Mode · The scanner types out a visitor’s details. At 0:09 the screen goes dark, the light turns red and smoke rises above the housing.</p>
+   <p class="fine">Silent capture from a project copy with scripted camera and triggers. <a href="assets/scanner-check.mp4">Open MP4 ↗</a></p>
+  </div>
+ </div>
+</section>
 <section class="wrap block credits">
- <div><div class="label">04 &nbsp; / &nbsp; Collaboration</div><h2>Working with the team</h2></div>
- <div><p>Our seven-person team shared the Unity project through Perforce. I delivered the models and UVs for the stations and office props. Gabriel and Ryan refined some of the props, and Gabriel handled most of the texturing.</p>
- <p>The office and the working inspection system are the team’s joint work. The release page lists all seven contributors and includes the downloadable game.</p>
+ <div><div class="label">Game Dev 2 &nbsp; / &nbsp; Credits</div><h2>Our seven-person team</h2></div>
+ <div><p>I delivered the models and UVs for the stations and office props. Gabriel and Ryan refined some of the props, and Gabriel handled most of the texturing.</p>
+ <p>The release page lists all seven contributors and includes the downloadable game.</p>
  <a href="https://gabriellj.itch.io/human-error-legacy">Human Error [LEGACY] on itch.io ↗</a></div>
 </section>
 </main>

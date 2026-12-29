@@ -64,6 +64,37 @@ h3{font-size:clamp(25px,2vw,34px);margin:0 0 14px}
 .credits p+p{margin:16px 0 24px}
 .credits a{font-weight:bold}
 .credits a:hover,.fine a:hover{text-decoration:underline}
+.jump{color:var(--gold);white-space:nowrap}
+.jump:hover{text-decoration:underline}
+.production .note{margin-top:0}
+.assignment{margin:32px 0 42px;border-block:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:1fr 3.5fr;gap:22px;align-items:center}
+.record strong,.record span{display:block}
+.record span,dt{font-size:14px;line-height:1.5;color:#a7b1b7}
+.assignment dl{margin:0;display:grid;grid-template-columns:1.3fr 1fr 1.3fr 1fr 1fr;gap:12px}
+.assignment dd{margin:4px 0 0;font-size:17px;font-weight:600}
+.delivery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:5%;align-items:start}
+.events{list-style:none;padding:0 0 0 5px;margin:24px 0 0}
+.events li{position:relative;padding:0 0 21px 22px;border-left:1px solid #465057}
+.events li:last-child{padding-bottom:0;border-color:transparent}
+.events li:before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #0e1012}
+.events small{color:var(--gold);font:600 14px/1.45 Consolas,"Courier New",monospace}
+.events p{margin-top:5px;font-size:16px;line-height:1.52}
+.events code{font-size:.95em;color:#eef1f3}
+.review .switch{width:fit-content;margin:0 0 14px}
+.review .switch button{white-space:nowrap}
+.proof{background:radial-gradient(at 50% 25%,#2c353b,#161a1e);aspect-ratio:16/9;border-radius:6px;overflow:hidden}
+.proof img{object-fit:contain;height:100%;padding:2%}
+.review .fine+.fine{margin-top:8px}
+@media(max-width:1050px){
+ .assignment{display:block}.record{display:flex;align-items:baseline;gap:12px;margin-bottom:13px}
+ .delivery{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:760px){
+ .assignment{margin:24px 0 32px}.assignment dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .assignment dl div:first-child{grid-column:1/-1}.assignment dd{margin-top:0}
+ .review .switch{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+ .events small{font-size:13px}
+}
 @media(max-width:1050px){
  .wrap{width:90%}.demo{grid-template-columns:1fr}.explain{max-width:72ch}.strip{max-width:420px}
  .opening p{max-width:47vw}.opening:before{background:linear-gradient(90deg,#0c0d0e 26%,#0c0d0ecf 43%,transparent 78%)}

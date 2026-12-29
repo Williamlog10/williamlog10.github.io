@@ -28,7 +28,25 @@
     }
     layer.onchange()
   }
-  const video = document.querySelector('video')
+  const video = document.querySelector('#failure video')
+  const scanner = document.querySelector('video[data-proof]')
+  const stages = document.querySelectorAll('[data-stage]')
+  const caption = document.getElementById('stage-caption')
+  const detail = {
+    obj: 'First OBJ · My Blender export from February 3. The lower ledge slopes down from the screen.',
+    maya: 'Maya · My February 4 model. You can inspect its wireframe and UV layout in the first section.',
+    team: 'Team mesh · A studio render of the shared MetaScanner.blend file. The lower ledge is flatter and the screen sits deeper inside the hood.',
+    play: caption.textContent
+  }
+  for (const button of stages) button.onclick = () => {
+    const stage = button.dataset.stage
+    for (const item of stages) item.setAttribute('aria-pressed',item === button)
+    if (stage !== 'play') scanner.pause()
+    for (const media of document.querySelectorAll('[data-proof]')) media.hidden = media.dataset.proof !== stage
+    caption.textContent = detail[stage]
+  }
+  video.addEventListener('play', () => scanner.pause())
+  scanner.addEventListener('play', () => video.pause())
   const chapters = [...document.querySelectorAll('button[data-time]')]
   document.getElementById('play').onclick = () => ChapterVideo.go(video, 0)
   for (const button of chapters) button.onclick = () => ChapterVideo.go(video, Number(button.dataset.time))
