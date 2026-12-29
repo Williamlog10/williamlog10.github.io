@@ -7,7 +7,8 @@ const projects = [
  {dir:'Shield_Case',result:'A packed RGB mask controls the cells. A separate crack map adds fine fractures on impact.',title:'Energy Shield',category:'Procedural materials',group:'material',tools:'Substance 3D Designer · Unreal Engine',art:'assets/cover.png',thumb:'assets/action149.jpg',film:'assets/controller.mp4',length:'0:09',copy:'From a procedural honeycomb in Substance 3D Designer to a shield that ripples, fractures and recharges in Unreal.'},
  {dir:'Materials',result:'Normal maps create machined bevels and embossed lettering on two flat surfaces.',title:'Materials &amp; Shaders',category:'Shader studies',group:'material',tools:'Unreal Engine · Substance 3D Designer',art:'assets/scope.jpg',film:'Materials_Reel_26s.mp4',length:'0:26'},
  {dir:'UE_Tools',result:'Generate ridges, lakes and forests or fit carton stacks to a loading platform.',title:'UE Tools',category:'Artist tools',group:'tool',tools:'Auto Terrain · Box Stacker',art:'../Art_Tools/assets/overview.jpg',film:'UE_Tools_30s.mp4',length:'0:30'},
- {dir:'Environment_Art',result:'Follow a floating island from graybox to a finished scene with three color grades.',title:'Environment Art',category:'Environment art',group:'art',tools:'The Floating Island · Unreal Engine 5.6',art:'island-wide.jpg',film:'Floating_Island_20s.mp4',length:'0:20'}
+ {dir:'Environment_Art',result:'Follow a floating island from graybox to a finished scene with three color grades.',title:'Environment Art',category:'Environment art',group:'art',tools:'The Floating Island · Unreal Engine 5.6',art:'island-wide.jpg',film:'Floating_Island_20s.mp4',length:'0:20'},
+ {dir:'Human_Error',result:'I modeled every 3D asset, laid out the UVs and created selected textures and the smoke effect for our inspection game.',title:'Human Error',category:'Team project',group:'team',tools:'Unity 6 · Maya · Perforce',art:'assets/office.jpg',film:'assets/station.mp4',length:'0:14'}
 ]
 const current=document.body.dataset.work, home=current==='home', base=home?'':'../'
 const here=home?'':'../index.html'
@@ -62,7 +63,7 @@ const grid=one('#work-grid')
 grid.innerHTML=projects.map((p,i)=>`
 <article class="tile" data-kind="${p.group}">
  <a href="${url(p)}"><div class="art"><img loading="lazy" alt="" src="${p.dir}/${p.art}">${p.group==='tool'?'<img loading="lazy" alt="" src="Box_Arranger/assets/cover.jpg">':''}</div>
- <div class="tile-caption"><div><h3>${p.title}</h3><p class="result">${p.result}</p><p>${p.tools}</p></div>${arrow}</div></a>
+ <div class="tile-caption"><div>${p.group==='team'?'<span class="kicker">Game Dev 2 · Team of 7</span>':''}<h3>${p.title}</h3><p class="result">${p.result}</p><p>${p.tools}</p></div>${arrow}</div></a>
  <button aria-label="Play ${p.title} video" data-watch="${i}">${play}${p.length}</button>
 </article>`).join('')
 const filters=[...document.querySelectorAll('.filters button')]
