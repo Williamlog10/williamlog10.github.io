@@ -41,12 +41,18 @@
   for (const button of stages) button.onclick = () => {
     const stage = button.dataset.stage
     for (const item of stages) item.setAttribute('aria-pressed',item === button)
-    if (stage !== 'play') scanner.pause()
+    if (stage !== 'play') ChapterVideo.cancel(scanner)
     for (const media of document.querySelectorAll('[data-proof]')) media.hidden = media.dataset.proof !== stage
     caption.textContent = detail[stage]
   }
   video.addEventListener('play', () => scanner.pause())
-  scanner.addEventListener('play', () => video.pause())
+  // Native controls may finish starting playback after the view has changed.
+  function checkScannerPlayback() {
+    if (scanner.hidden) ChapterVideo.cancel(scanner)
+    else video.pause()
+  }
+  scanner.addEventListener('play', checkScannerPlayback)
+  scanner.addEventListener('playing', checkScannerPlayback)
   const chapters = [...document.querySelectorAll('button[data-time]')]
   document.getElementById('play').onclick = () => ChapterVideo.go(video, 0)
   for (const button of chapters) button.onclick = () => ChapterVideo.go(video, Number(button.dataset.time))
