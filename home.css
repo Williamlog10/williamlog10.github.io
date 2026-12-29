@@ -129,3 +129,11 @@ h2{font-size:clamp(34px,3vw,52px);letter-spacing:-.055em;line-height:1.08}
 @media(min-width:761px) and (max-width:1040px){.tile[data-kind=team] .art{height:100%;aspect-ratio:auto}}
 @media(min-width:1081px) and (max-width:1230px){.filters button{padding-inline:10px}}
 @media(max-width:720px){#feature[data-slide="0"] h1{font-size:clamp(32px,9.6vw,58px);max-width:10em} .tile-caption p.result{font-size:16px} }
+
+.intro-line{display:flex;position:relative;gap:12px 28px;align-items:center;flex-wrap:wrap;color:#e2e6e8;font-size:15px;line-height:1.35;font-weight:500;padding-block:15px;border-bottom:1px solid #ffffff21}
+.intro-line b,.intro-line>span+span{color:var(--gold)}
+.intro-line>span+span{font-weight:600}
+.scene{top:51px}
+@media(max-width:900px){.school-long{display:none}.intro-line{font-size:14px;gap:3px 19px}}
+@media(max-width:720px){.intro-line{justify-content:space-between;padding-block:10px}.scene{top:42px}}
+@media(max-width:570px){.intro-line{flex-direction:column;align-items:start;font-size:clamp(12px,3.55vw,14px)}.scene{top:61px}}

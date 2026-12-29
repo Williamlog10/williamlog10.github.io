@@ -164,3 +164,15 @@ code{font: .96em var(--mono);color:var(--ink);overflow-wrap:anywhere}
  .hero .cover .spec{line-height:1.65;white-space:normal}
  .specs{flex-wrap:wrap}
 }
+
+.capture-check{margin-top:44px;border-top:1px solid var(--rule);padding-top:34px;scroll-margin-top:80px}
+.capture-check h3{font-size:clamp(24px,3vw,34px);margin:8px 0 24px}
+.capture-grid{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:4%}
+.capture-grid img{width:100%;height:auto;display:block}
+.capture-grid p,.capture-grid dl{margin:0}
+.capture-grid dt{color:var(--accent);font-weight:600;margin:16px 0 3px}
+.capture-grid dd{margin:0;font-size:15px;color:var(--muted)}
+.capture-grid code{font:15px var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.capture-check .note{margin-top:22px}
+.capture-check .download{justify-content:start;gap:10px 28px;margin-top:16px}
+@media(max-width:800px){.capture-grid{grid-template-columns:1fr;gap:18px}.capture-grid code{font-size:14px}}

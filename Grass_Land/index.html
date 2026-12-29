@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grass Land · Real-Time Vegetation Rendering</title>
 <meta name="description" content="An OpenGL case study of indirect drawing, GPU visibility tests and the cost of grass shadows.">
-<link rel="stylesheet" href="case.css?v=8"><link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script src="../site.js?v=10" defer></script>
+<link rel="stylesheet" href="case.css?v=9"><link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script src="../site.js?v=10" defer></script>
 <link rel="canonical" href="https://williamlog10.github.io/Grass_Land/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="William Mao · Rendering Technical Artist">
@@ -65,6 +65,20 @@
 <div><h3>What stayed constant</h3><p>All three paths matched on visible chunk and submitted instance counts frame by frame. The three outputs also matched pixel for pixel at two points on the dense route.</p></div></div>
 <p class="note smallcase">The smaller scene gave a useful limit. With 64 chunks and 10,979 instances, CPU batching changed the median from 0.372 to 0.362 ms. The GPU path measured 0.371 ms.</p>
 <div class="screen download"><a download href="benchmark-runs.csv">Download all 30 run summaries ↓</a></div>
+<article class="screen capture-check" id="frame-240">
+ <div class="tag">RenderDoc 1.47 &nbsp; / &nbsp; Frame 240 &nbsp; / &nbsp; 4,096 chunks</div>
+ <h3>Did batching change the image?</h3>
+ <div class="capture-grid">
+  <a href="Frame-240.pdf" aria-label="Open the frame analysis PDF"><img loading="lazy" width="1280" height="800" src="assets/frame-240.jpg" alt="Grass on the hillside at frame 240 of the fixed camera orbit"></a>
+  <div>
+   <p>I captured the same point on the orbit twice with CPU visibility and LOD fixed. The two 1280 × 800 images matched pixel for pixel.</p>
+   <dl><dt>Direct · 3,305 calls</dt><dd>3,304 × <code>glDrawArraysInstanced</code><br>1 × <code>glDrawElements</code> for terrain</dd>
+   <dt>Batched · 2 calls</dt><dd>1 × <code>glMultiDrawArraysIndirect</code><br>1 × <code>glDrawElements</code> for terrain</dd></dl>
+  </div>
+ </div>
+ <p class="note">These counts come from one dense frame. The table above reports medians across the orbit. I recorded these captures separately on driver 621.01 and excluded them from timing.</p>
+ <div class="download"><a href="Frame-240.pdf">View the frame analysis ↗</a><a download href="renderdoc-frame-240.csv">Download the draw events (CSV) ↓</a></div>
+</article>
 </div></section>
 <section id="shadows" class="block"><div class="wrap">
 <div class="tag">03 &nbsp; / &nbsp; Shadow experiment</div><h2>What did the shadows cost?</h2>

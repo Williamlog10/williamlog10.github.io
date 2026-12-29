@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Human Error · 3D Modeling &amp; VFX · William Mao</title>
+<title>Human Error · Game Dev 2 · Spring 2026 · 3D Modeling &amp; VFX · William Mao</title>
 <meta name="description" content="William Mao’s work on Human Error, a seven-person Unity game at RPI. Compare three stations with their in-game models, inspect UVs and see a station fail and restart.">
 <link rel="canonical" href="https://williamlog10.github.io/Human_Error/">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
@@ -19,14 +19,14 @@
 <link rel="stylesheet" href="../site.css">
 <script defer src="../chapters.js?v=9"></script>
 <script defer src="../site.js?v=10"></script>
-<script defer src="case.js?v=4"></script>
+<script defer src="case.js?v=5"></script>
 </head>
 <body data-work="Human_Error">
 <main>
 <header class="opening">
  <img src="assets/office.jpg" alt="A desk surrounded by inspection terminals, cables and pipes in the team's Unity scene" fetchpriority="high" width="960" height="540">
  <div class="wrap">
-  <div class="label">RPI &nbsp; / &nbsp; Game Dev 2 &nbsp; / &nbsp; Team of 7</div>
+  <div class="label">RPI &nbsp; / &nbsp; Game Dev 2 &nbsp; / &nbsp; Spring 2026 &nbsp; / &nbsp; Team of 7</div>
   <h1>Human Error</h1>
   <p>In our game, you use a roomful of machines to tell humans from robotic impostors. What happens when a machine breaks mid-inspection?</p>
   <p class="role">I modeled every 3D asset, laid out the UVs and made some of the surface textures. I also created the map graphics and smoke effect.</p>
@@ -49,7 +49,7 @@
   <figure data-model="terminal"><div><img src="assets/terminal-edges.png" alt="Transcript terminal wireframe" width="880" height="880"></div><figcaption>Transcript terminal <span>148 tris</span></figcaption></figure>
  </div>
  <p class="note">The scanner’s hood frames a recessed screen. On the left side of the office, the medical station tilts toward the player on a narrow pedestal. On the right, tall side panels flank the transcript terminal’s screen and two buttons.</p>
- <p class="fine" id="view-note" aria-live="polite">The scanner is my original Maya model. The other two models come from the Unity scene and include their buttons.</p>
+ <p class="fine" id="view-note" aria-live="polite">The scanner is my original Maya model. I modeled the other two stations as well. These views show the versions in our team’s Unity scene, including the buttons.</p>
 </section>
 <section class="wrap block" id="failure">
  <div class="label">02 &nbsp; / &nbsp; Unity 6</div><h2>When the map goes dark</h2>
@@ -65,7 +65,7 @@
    <h3>A signal across the room</h3>
    <p id="description">The map goes blank and a small light turns red. Smoke rises above the screen, so you can spot the broken machine from another station. Once the repair is complete, the smoke clears. Restarting the station brings the map back.</p>
    <figure class="strip"><img src="assets/smoke.png" loading="lazy" width="512" height="128" alt="Four pixel art smoke sprites shrinking from left to right"><figcaption>Smoke sprite sheet <span>512 × 128 px</span></figcaption></figure>
-   <p>I drew four progressively smaller puffs and set up the effect in a Unity scene. A teammate connected my sprites to the shared smoke prefab used by all five stations. <a class="jump" href="#handoff">See the handoff ↓</a></p>
+   <p>I drew four progressively smaller puffs, set up the smoke effect in Unity and submitted it through Perforce. A teammate connected my sprites to the shared smoke prefab used by all five stations. <a class="jump" href="#handoff">See the handoff ↓</a></p>
   </div>
  </div>
 </section>

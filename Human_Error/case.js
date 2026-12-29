@@ -7,7 +7,7 @@
   const originalNote = note.textContent
   const captions = {
     uv: 'The scanner uses one UV layout. The other two stations use tiled textures. Each panel shows a selected part’s UVs scaled to fit its own frame.',
-    unity: 'Close-ups from the team’s Unity scene. The in-game scanner has small changes from my original Maya model.'
+    unity: 'Close-ups from the team’s Unity scene. I modeled all three stations. The team’s version of the scanner differs slightly from my original Maya model.'
   }
   for (const button of views) button.onclick = () => {
     const mode = button.dataset.view

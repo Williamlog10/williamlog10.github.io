@@ -63,7 +63,7 @@ const grid=one('#work-grid')
 grid.innerHTML=projects.map((p,i)=>`
 <article class="tile" data-kind="${p.group}">
  <a href="${url(p)}"><div class="art"><img loading="lazy" alt="" src="${p.dir}/${p.art}">${p.group==='tool'?'<img loading="lazy" alt="" src="Box_Arranger/assets/cover.jpg">':''}</div>
- <div class="tile-caption"><div>${p.group==='team'?'<span class="kicker">Game Dev 2 · Team of 7</span>':''}<h3>${p.title}</h3><p class="result">${p.result}</p><p>${p.tools}</p></div>${arrow}</div></a>
+ <div class="tile-caption"><div>${p.group==='team'?'<span class="kicker">Game Dev 2 · Spring 2026 · Team of 7</span>':''}<h3>${p.title}</h3><p class="result">${p.result}</p><p>${p.tools}</p></div>${arrow}</div></a>
  <button aria-label="Play ${p.title} video" data-watch="${i}">${play}${p.length}</button>
 </article>`).join('')
 const filters=[...document.querySelectorAll('.filters button')]
