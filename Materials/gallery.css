@@ -19,7 +19,9 @@ header{height:74px}header a,footer a,.cta{text-decoration:none}.brand{gap:12px}.
 h1{font-size:clamp(65px,7.6vw,113px);letter-spacing:-.07em;line-height:.98;margin:18px 0 38px}
 .splash{background:linear-gradient(125deg,#192328,#0b1114 75%);padding:55px 0 0}
 button{font:inherit;background:none;color:var(--ink);cursor:pointer;padding:0;border:0}
-.cover,.frame,.wipe{position:relative;overflow:hidden}.poster{position:absolute;inset:0;display:flex;width:100%;height:100%;background:#0a1013;gap:4px}.poster img{width:calc((100% - 8px)/3);height:100%;object-fit:cover}.poster img:nth-child(2){object-position:49% center}.poster img:nth-child(3){object-position:50% center}
+.cover,.frame,.wipe{position:relative;overflow:hidden}.poster{position:absolute;inset:0;display:flex;width:100%;height:100%;background:#0a1013;padding:0}.poster img{width:100%;height:100%;object-fit:contain}
+.cover .poster span{left:3%;padding:clamp(8px,1vw,14px);font-size:clamp(12px,1.35vw,17px)}
+@media(max-width:760px){.cover .poster small{display:block;margin-top:4px}}
 .poster span{background:var(--accent);position:absolute;bottom:7%;left:4%;color:#0a1013;font:700 17px var(--mono);padding:16px 24px;text-transform:uppercase;letter-spacing:.03em}.poster:hover span{background:white}
 [hidden]{display:none!important}.chapters,.options,.jumps{display:flex;justify-content:space-between;gap:16px}.chapters button,.options button,.jumps button{font-weight:600;border-bottom:2px solid var(--rule);padding:17px 0;flex:1;text-align:left}
 .chapters b{display:block;color:var(--gray);font:600 14px var(--mono);margin-bottom:7px}button[aria-pressed=true],button[aria-pressed=true] b{color:var(--accent);border-color:var(--accent)}
