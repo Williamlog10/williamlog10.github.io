@@ -71,12 +71,12 @@
  <div class="capture-grid">
   <a href="Frame-240.pdf" aria-label="Open the frame analysis PDF"><img loading="lazy" width="1280" height="800" src="assets/frame-240.jpg" alt="Grass on the hillside at frame 240 of the fixed camera orbit"></a>
   <div>
-   <p>I captured the same point on the orbit twice with CPU visibility and LOD fixed. The two 1280 × 800 images matched pixel for pixel.</p>
+   <p>With CPU visibility and LOD fixed, the direct and batched paths produced identical 1280 × 800 images at frame 240.</p>
    <dl><dt>Direct · 3,305 calls</dt><dd>3,304 × <code>glDrawArraysInstanced</code><br>1 × <code>glDrawElements</code> for terrain</dd>
    <dt>Batched · 2 calls</dt><dd>1 × <code>glMultiDrawArraysIndirect</code><br>1 × <code>glDrawElements</code> for terrain</dd></dl>
   </div>
  </div>
- <p class="note">These counts come from one dense frame. The table above reports medians across the orbit. I recorded these captures separately on driver 621.01 and excluded them from timing.</p>
+ <p class="note">Codex helped capture and organize both RenderDoc traces on driver 621.01. The draw counts here cover one frame. The medians above come from separate timing runs across the full orbit.</p>
  <div class="download"><a href="Frame-240.pdf">View the frame analysis ↗</a><a download href="renderdoc-frame-240.csv">Download the draw events (CSV) ↓</a></div>
 </article>
 </div></section>
