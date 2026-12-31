@@ -1,6 +1,6 @@
 const one=s=>document.querySelector(s);
 const views=['Level','Weapon','Equipment','Skill'];
-const notes=['Look at the width of the fringe highlights and the hem below the apron.','Compare the narrow shadow on the thigh and the small catchlight in the near eye.','The sword is still darker in UE. The score excludes it so the difference is easy to miss.','The upper face kept more of its shading after the top light was reduced.'];
+const notes=['Look at the small reflection above the pupil and the fine lines in the fringe.','Compare the far fringe above the eye and the shadow above the leg strap.','Look at the hand shadow on the white skirt and the narrow rim along the ponytail.','Follow the upper reflection and the hair contours as the face tilts upward.'];
 const hair=[['Weapon','0.708','0.975'],['Skill','0.720','0.979']];
 const shot=(src,desc,caption)=>'<figure><img src="assets/'+src+'" alt="'+desc+'"><figcaption>'+caption+'</figcaption></figure>';
 for(const [name,first,last] of hair){
