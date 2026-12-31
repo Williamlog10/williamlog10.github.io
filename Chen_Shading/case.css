@@ -118,6 +118,9 @@ h1{font-size:100px}h2{font-size:47px}.lead{font-size:20px}.hero>img{right:-9%;wi
  .motion{margin:26px 0 32px;display:grid;grid-template-columns:minmax(180px,30%) 1fr;gap:30px;align-items:center;padding-block:20px;border-block:1px solid var(--rule)}
  .motion img{width:100%;display:block}.motion h3{margin:0 0 6px}.motion p{max-width:51ch}
  .motion .cliplink{padding-bottom:0}
+ /* Reserve the space above the #hair deep link before lazy images load. */
+ .intro .pair img{aspect-ratio:1}
+ .idle img{aspect-ratio:16/9}
  .idle{padding-bottom:65px}.idle h3{margin-bottom:17px}
  .idle>div{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
  .idle a span{display:flex;gap:12px;align-items:center;margin-top:10px}
