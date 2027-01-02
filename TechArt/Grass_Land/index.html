@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grass Land · Real-Time Vegetation Rendering</title>
+<meta name="description" content="An OpenGL case study of indirect drawing, GPU visibility tests and the cost of grass shadows.">
+<link rel="stylesheet" href="case.css?v=9"><link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script src="../site.js?v=10" defer></script>
+<link rel="canonical" href="https://williamlog10.github.io/TechArt/Grass_Land/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="William Mao · Rendering Technical Artist">
+<meta property="og:title" content="Grass Land | William Mao">
+<meta property="og:description" content="An OpenGL study of grass density, indirect drawing and the cost of shadows.">
+<meta property="og:url" content="https://williamlog10.github.io/TechArt/Grass_Land/">
+<meta property="og:image" content="https://williamlog10.github.io/TechArt/Grass_Land/assets/r2-7.jpg">
+<meta property="og:image:alt" content="Grass Land | William Mao">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grass Land | William Mao">
+<meta name="twitter:description" content="An OpenGL study of grass density, indirect drawing and the cost of shadows.">
+<meta name="twitter:image" content="https://williamlog10.github.io/TechArt/Grass_Land/assets/r2-7.jpg">
+</head>
+<body data-work="Grass_Land"><main>
+<section id="overview">
+<header class="wrap"><a class="brand screen" href="../index.html#work">All projects</a><a class="print" style="font-weight:600" href="https://williamlog10.github.io/TechArt/Grass_Land/">William Mao · Portfolio</a><nav><a href="#lod">LOD</a><a href="#timings">Timing</a><a href="#shadows">Shadows</a><a href="Grass-Land.pdf">PDF ↗</a></nav><span class="print">REAL-TIME GRAPHICS &nbsp; / &nbsp; OPENGL</span></header>
+<div class="hero">
+<img class="poster" src="assets/r2-7.jpg" alt="Low sun over a rolling meadow with long bands of grass bending in the wind.">
+<div class="wrap cover"><div class="tag">Real-time vegetation &nbsp; / &nbsp; OpenGL</div><h1>Grass Land</h1><p>Batching cut median frame time from <strong>1.229 to 0.525 ms</strong></p><span class="spec">Dense scene · Fixed CPU visibility · 1280×800</span><div class="screen heroActions"><a class="screen watch" href="assets/Grass_Land_Reel_27s.mp4" data-clip="Grass Land / Demo reel" data-info="27 s · 1080p · 30 fps" data-start="0" aria-haspopup="dialog">Play demo reel <small>27 s</small></a><a class="cliplink" href="assets/amber-ridge.mp4" data-clip="Amber Ridge / Wind study" data-info="12 s · 810p · 30 fps" data-start="0" aria-haspopup="dialog">Amber Ridge <small>12 s</small></a></div></div>
+</div>
+<div class="screen wrap timeline"><span>Jump to a shot</span><a class="" href="assets/Grass_Land_Reel_27s.mp4" data-clip="Grass Land / Amber Ridge" data-info="27 s · 1080p · 30 fps" data-start="0" aria-haspopup="dialog"><time>00:00</time>Amber Ridge</a><a class="" href="assets/Grass_Land_Reel_27s.mp4" data-clip="Grass Land / Density LOD" data-info="27 s · 1080p · 30 fps" data-start="3" aria-haspopup="dialog"><time>00:03</time>Density LOD</a><a class="" href="assets/Grass_Land_Reel_27s.mp4" data-clip="Grass Land / Draw calls" data-info="27 s · 1080p · 30 fps" data-start="9" aria-haspopup="dialog"><time>00:09</time>Draw calls</a><a class="" href="assets/Grass_Land_Reel_27s.mp4" data-clip="Grass Land / Shadows" data-info="27 s · 1080p · 30 fps" data-start="17" aria-haspopup="dialog"><time>00:17</time>Shadows</a></div>
+<div class="wrap intro">
+<div class="credit">Amber Ridge &nbsp;·&nbsp; Later visual pass &nbsp;·&nbsp; Fixed-step offline capture <span>Performance data comes from separate V1 runs.</span></div>
+<div class="two">
+<div><div class="tag">My role</div><h2>What made the frame faster?</h2>
+<p>I built this grass renderer as a solo project. I designed tests to isolate batching, GPU culling and shadow costs with the camera path and seeds fixed.</p></div>
+<div class="takeaway"><div class="big">1.229 <em>→</em> 0.525 <small>ms</small></div><h3>Median frame time with CPU visibility</h3>
+<p>Batching the draw commands delivered the largest gain in the dense scene. Moving visibility decisions to the GPU brought the median down another 0.045 ms.</p></div>
+</div>
+<div class="specs"><span>C++17 · OPENGL 4.3 · GLSL</span><span>GEFORCE RTX 5080</span><span>CORE ULTRA 9 285K</span><span>WINDOWS X64</span><span>VSYNC OFF</span></div>
+<div class="print strip"><figure><img loading="lazy" src="assets/lod-demo.jpg" alt=""><figcaption>Density LOD<b>10 s</b></figcaption></figure><figure><img loading="lazy" src="assets/submit-demo.jpg" alt=""><figcaption>Submission<b>Reel · 00:09</b></figcaption></figure><figure><img loading="lazy" src="assets/shadow-demo.jpg" alt=""><figcaption>Shadow test<b>16 s</b></figcaption></figure></div></div></section>
+<section id="lod" class="block"><div class="wrap">
+<div class="tag">01 &nbsp; / &nbsp; Visibility and density</div><h2>Keep the grass in place</h2>
+<p class="lead">The renderer stores each patch in a contiguous range and keeps its blades in a stable order. Lowering density then leaves the remaining blades in place.</p>
+<div class="figures pair">
+<figure><img loading="lazy" src="assets/chunk-view.png" alt="A different diagnostic color for each rectangular terrain chunk"><figcaption>Chunk IDs &nbsp; / &nbsp; 64 × 64 grid</figcaption></figure>
+<figure><img loading="lazy" src="assets/lod-view.png" alt="Green near blades, yellow middle distance and blue far distance"><figcaption>Density LOD &nbsp; / &nbsp; Same camera and wind phase</figcaption></figure>
+</div>
+<div class="legend"><span>Near · 100%</span><span>Middle · 50%</span><span>Far · 25%</span></div>
+<div class="screen motion"><a class="" href="assets/Grass_LOD_10s.mp4" data-clip="Density along the camera path" data-info="10 s · 900p · 60 fps" data-start="0" aria-haspopup="dialog"><img loading="lazy" src="assets/lod-demo.jpg" alt="Play Density along the camera path"></a><div><h3>Density along the camera path</h3><p>Follow a patch on the hillside as it crosses a color boundary. The shaded view on the left shows what changes when the renderer draws fewer blades.</p><a class="cliplink" href="assets/Grass_LOD_10s.mp4" data-clip="Density along the camera path" data-info="10 s · 900p · 60 fps" data-start="0" aria-haspopup="dialog">Play comparison <small>10 s · 60 fps</small></a></div></div>
+<div class="two"><div><h3>Cull whole patches</h3><p>Each chunk has a bounding box that includes the reach of wind-bent blades. Testing it against the camera frustum keeps tips visible when their roots are just outside the frame.</p></div>
+<div><h3>Reuse a stable subset</h3><p>Sorting by a hash of each blade ID spreads the surviving blades across the patch. At 20 and 40 units, the renderer steps down to the first half and first quarter. A small buffer at each boundary prevents rapid switching.</p></div></div>
+<div class="route"><div><b>500,000</b><span>Candidate positions</span></div><i>→</i><div><b>260,302</b><span>Accepted instances</span></div><i>→</i><div><b>64,285</b><span>Median submitted</span></div></div>
+<p class="note">V1 dense scene. Placement filters reduce the initial count. Frustum culling and LOD then determine the number submitted each frame.</p>
+<div class="dispatch"><h3>From visibility to a draw command</h3><p>On the GPU path, a compute shader writes a command for each chunk. A memory barrier makes the results available to <code>glMultiDrawArraysIndirect</code>. The CPU can submit the fixed list without waiting for a visible count.</p></div><details class="screen"><summary>Inspect the shaded frame and the later art pass</summary>
+<div class="pair"><figure><img loading="lazy" src="assets/dense-lod.png" alt="Shaded version of the V1 dense test"><figcaption>V1 dense test · same view as the diagnostics above</figcaption></figure><figure><img loading="lazy" src="assets/lod.jpg" alt="Amber Ridge LOD debug overlay"><figcaption>Amber Ridge · later LOD view, different scene settings</figcaption></figure></div>
+</details></div></section>
+<section id="timings" class="block"><div class="wrap">
+<div class="tag">02 &nbsp; / &nbsp; Submission experiment</div><h2 id="call-title">From about 2,637 calls to two</h2>
+<p class="lead">The first comparison holds CPU visibility and LOD constant. One multi-draw indirect call submits the grass commands. The terrain takes one more call. Culled chunks keep their slots with zero instances.</p>
+<div class="chart">
+<div class="topline"><h3>Median frame time</h3><div class="screen choices" id="scenes" role="group" aria-label="Scene workload"><button data-case="dense" aria-pressed="true">4,096 chunks</button><button data-case="s20" aria-pressed="false">64 chunks</button></div></div>
+<div id="bars" aria-live="polite"></div>
+<div class="meta" id="scene-label"></div></div>
+<table id="metrics"><caption>V1 &nbsp; / &nbsp; 1280 × 800 &nbsp; / &nbsp; Baseline shading &nbsp; / &nbsp; No shadow pass</caption>
+<thead><tr><th>Method</th><th>API calls</th><th>CPU draw</th><th>GPU render</th><th>Frame p95</th></tr></thead><tbody></tbody></table>
+<p class="note">Times in ms. Each value is the median of three runs. API calls count main-view grass and terrain only. The median can fall between two integer counts.</p>
+<div class="two findings"><div><h3>Where the gain appears</h3>
+<p id="finding">In the dense scene, CPU draw time fell by 0.107 ms while frame time fell by 0.705 ms. GPU render time rose slightly. The timers leave part of the frame change unexplained.</p></div>
+<div><h3>What stayed constant</h3><p>All three paths matched on visible chunk and submitted instance counts frame by frame. The three outputs also matched pixel for pixel at two points on the dense route.</p></div></div>
+<p class="note smallcase">The smaller scene gave a useful limit. With 64 chunks and 10,979 instances, CPU batching changed the median from 0.372 to 0.362 ms. The GPU path measured 0.371 ms.</p>
+<div class="screen download"><a download href="benchmark-runs.csv">Download all 30 run summaries ↓</a></div>
+<article class="screen capture-check" id="frame-240">
+ <div class="tag">RenderDoc 1.47 &nbsp; / &nbsp; Frame 240 &nbsp; / &nbsp; 4,096 chunks</div>
+ <h3>Did batching change the image?</h3>
+ <div class="capture-grid">
+  <a href="Frame-240.pdf" aria-label="Open the frame analysis PDF"><img loading="lazy" width="1280" height="800" src="assets/frame-240.jpg" alt="Grass on the hillside at frame 240 of the fixed camera orbit"></a>
+  <div>
+   <p>With CPU visibility and LOD fixed, the direct and batched paths produced identical 1280 × 800 images at frame 240.</p>
+   <dl><dt>Direct · 3,305 calls</dt><dd>3,304 × <code>glDrawArraysInstanced</code><br>1 × <code>glDrawElements</code> for terrain</dd>
+   <dt>Batched · 2 calls</dt><dd>1 × <code>glMultiDrawArraysIndirect</code><br>1 × <code>glDrawElements</code> for terrain</dd></dl>
+  </div>
+ </div>
+ <p class="note">Codex helped capture and organize both RenderDoc traces on driver 621.01. The draw counts here cover one frame. The medians above come from separate timing runs across the full orbit.</p>
+ <div class="download"><a href="Frame-240.pdf">View the frame analysis ↗</a><a download href="renderdoc-frame-240.csv">Download the draw events (CSV) ↓</a></div>
+</article>
+</div></section>
+<section id="shadows" class="block"><div class="wrap">
+<div class="tag">03 &nbsp; / &nbsp; Shadow experiment</div><h2>What did the shadows cost?</h2>
+<p class="lead">In a separate 1080p test with 4× MSAA, shadows took 0.344 ms of a 0.647 ms GPU render interval. Most of that cost came from grass casting shadows.</p>
+<div class="screen controls"><div class="choices" id="variants" role="group" aria-label="Left side shadow setting"><button data-shadow="no-shadows" aria-pressed="true">Shadows off</button><button data-shadow="terrain-shadow" aria-pressed="false">Terrain only</button><button data-shadow="shadow1024" aria-pressed="false">1,024 px</button></div><button id="zoom" aria-pressed="true">Show full frame</button></div>
+<div class="screen wipe zoom" style="--pos:50%"><img loading="lazy" id="full" src="assets/visual1920-full.png" alt="Grass and terrain shadows at 2048 pixels"><div id="alt"><img loading="lazy" id="comparison" src="assets/visual1920-no-shadows.png" alt="Shadows disabled"></div><span id="left">Shadows off</span><span id="right">Full · 2,048 px</span><i></i><input id="slide" type="range" min="0" max="100" value="50" aria-label="Shadow comparison divider"></div>
+<p class="screen note" id="observation" aria-live="polite"></p>
+<div class="screen motion"><a class="" href="assets/Grass_Shadows_16s.mp4" data-clip="Shadows in motion" data-info="16 s · 900p · 60 fps" data-start="0" aria-haspopup="dialog"><img loading="lazy" src="assets/shadow-demo.jpg" alt="Play Shadows in motion"></a><div><h3>Shadows in motion</h3><p>Both views use the same wind phase. In the low camera shot, look for the dark streaks between the blades when shadows are enabled on the right.</p><a class="cliplink" href="assets/Grass_Shadows_16s.mp4" data-clip="Shadows in motion" data-info="16 s · 900p · 60 fps" data-start="0" aria-haspopup="dialog">Play comparison <small>16 s · 60 fps</small></a></div></div>
+<div class="print pair crops"><figure><div><img loading="lazy" src="assets/visual1920-no-shadows.png" alt="Grass without shadows"></div><figcaption>Shadows off</figcaption></figure><figure><div><img loading="lazy" src="assets/visual1920-full.png" alt="Darker blades from grass self-shadowing"></div><figcaption>Grass and terrain shadows · 2,048 px</figcaption></figure></div>
+<div class="two shadowdata"><div><div class="big">53<em>%</em></div><h3>of the GPU render interval</h3><p>The V1 shadow pass draws grass across the terrain, including patches outside the camera view. Off-screen blades can still cast shadows into the view.</p></div>
+<div><table><caption>V1 &nbsp; / &nbsp; GPU time in ms</caption><thead><tr><th>Shadow setting</th><th>Shadow</th><th>Render</th></tr></thead><tbody id="shadow-table"></tbody></table>
+<p class="note">1920 × 1080 · GPU LOD · 257,908 instances</p></div></div>
+<div class="decision"><h3>What I would tune first</h3><p>Halving the map resolution saved 0.060 ms of GPU render time. Removing grass casters saved 0.322 ms but flattened the foreground. I would test a shorter grass shadow distance next.</p></div>
+<footer><b>Method</b><p>V1 Release · NVIDIA 610.88 · fixed seeds and orbit · three runs of 1,800 frames per setting, first 60 excluded. Frame time includes presentation. GPU timing runs from before shadows and sky through output, excluding telemetry copies, UI and presentation. The comparison footage was captured separately in V1. All timings come from the benchmark runs.</p><b>Code</b><p>I used AI for implementation details, code optimization, data checks and comparison footage.</p></footer>
+<div class="screen download"><a href="#overview">Back to top ↑</a><a href="Grass-Land.pdf">Open the four-page PDF ↗</a></div>
+</div></section>
+</main>
+<dialog class="player" aria-labelledby="clipTitle">
+<div class="playerhead"><b id="clipTitle"></b><button type="button" aria-label="Close video">Close ×</button></div>
+<video controls muted playsinline preload="none"></video>
+<div class="under"><span></span><a target="_blank" rel="noopener">Open MP4 ↗</a></div>
+</dialog><script src="data.js"></script><script src="../chapters.js?v=9"></script><script src="case.js?v=8"></script></body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Terrain Tool · Art Tools</title>
+<meta name="description" content="Watch BP_Landscape build a mountain valley in Unreal Engine. Compare four layouts and three seed controls for terrain, lakes and vegetation.">
+<link rel="stylesheet" href="gallery.css"><script src="../chapters.js?v=9" defer></script><script src="gallery.js?v=7" defer></script><link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script src="../site.js?v=10" defer></script>
+<link rel="canonical" href="https://williamlog10.github.io/TechArt/Art_Tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="William Mao · Rendering Technical Artist">
+<meta property="og:title" content="Auto Terrain | William Mao">
+<meta property="og:description" content="Watch mountains, lakes and forests respond to layout and seed changes from a fixed overhead camera in Unreal Engine.">
+<meta property="og:url" content="https://williamlog10.github.io/TechArt/Art_Tools/">
+<meta property="og:image" content="https://williamlog10.github.io/TechArt/Art_Tools/assets/overview.jpg">
+<meta property="og:image:alt" content="Auto Terrain | William Mao">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Auto Terrain | William Mao">
+<meta name="twitter:description" content="Watch mountains, lakes and forests respond to layout and seed changes from a fixed overhead camera in Unreal Engine.">
+<meta name="twitter:image" content="https://williamlog10.github.io/TechArt/Art_Tools/assets/overview.jpg">
+</head>
+<body data-work="Art_Tools" id="top"><header class="wrap screen"><a class="brand" href="../UE_Tools/index.html">UE Tools</a><nav><a href="#kit">Kit</a><a href="#ridges">Layouts</a><a href="#combinations">Seeds</a><a href="#surface">Biomes</a><a href="Auto-Terrain-Tool.pdf">PDF ↗</a></nav></header>
+<main class="wrap">
+<section id="kit">
+<div class="topline print">Rendering TA &nbsp; / &nbsp; Art Tools <span>01 &nbsp; / &nbsp; 03</span></div>
+<div class="tag">Art Tools &nbsp; / &nbsp; Unreal Engine 5.4</div>
+<h1>Auto Terrain Tool</h1>
+<p class="lead">I built a Blueprint tool that lays out mountains on an 8 × 8 grid, finds low ground for lakes and plants trees along the slopes. From above, I can see how a single seed changes the whole valley.</p>
+<figure class="screen cover"><video id="build-film" playsinline muted controls preload="metadata" src="assets/Terrain_Generation_22s.mp4" poster="assets/tiles-card.jpg" aria-label="Overhead UE capture showing ground, peaks, water and forest layers, four layouts and three layout seeds"></video><figcaption><b>Overhead &nbsp; / &nbsp; Unreal Engine</b><a href="assets/Terrain_Generation_22s.mp4">Open clip &nbsp; / &nbsp; 22 s ↗</a></figcaption></figure>
+<div class="screen jumpbar" role="group" aria-label="Jump to a chapter in the overhead video">
+<button type="button" data-cue="0">00:00 &nbsp; Build layers</button>
+<button type="button" data-cue="8">00:08 &nbsp; Switch layouts</button>
+<button type="button" data-cue="16">00:16 &nbsp; Change seed</button>
+</div>
+<p class="screen small build-note">I switched the layers on one at a time for this capture. In the editor, one rebuild places the mountains, fits the lakes and scatters the vegetation.</p>
+<figure class="print summit"><img src="assets/overview.jpg" alt="Mountain pass framing the lake"><figcaption><a href="https://williamlog10.github.io/TechArt/Art_Tools/assets/Terrain_Generation_22s.mp4">Watch the overhead build · 22 s</a> <span>14 peaks &nbsp; / &nbsp; Seed 42</span></figcaption></figure>
+<div class="screen" id="ridges"><div class="tag">Layout modes &nbsp; / &nbsp; Blueprint + C++</div>
+<h2>Shape the valley</h2>
+<p class="lead">I use Perlin noise to group the peaks and a guide to shape the valley. Switch layouts and follow the near shoreline in both views.</p>
+<div class="controls" id="mode" role="group" aria-label="Compare mountain layouts"></div>
+<div class="ridgeviews"><figure><img id="above" src="assets/layout-2.jpg" alt="Mountain pass from above"><figcaption>Overhead <span>Ground 73</span></figcaption></figure><figure><img id="driver" src="assets/layout-2.jpg" alt="Mountain pass across the valley"><figcaption>Valley camera <span id="placed"></span></figcaption></figure></div>
+<p id="method" aria-live="polite"></p>
+<p class="small context">Both cameras and the outer ridges stay fixed. The tool samples the placed meshes to fit the lakes, then uses slope, height and distance from shore to place firs, reeds and rocks.</p><details id="placement"><summary>How BP_Landscape rebuilds the valley</summary>
+<p class="small">In the updated version of BP_Landscape, I can choose a layout, adjust the opening and lock the result. A C++ function ranks candidate cells using noise and the selected guide. It checks mesh bounds against a fixed strip through the foreground. The Blueprint places the selected meshes, applies the materials and updates the grid.</p>
+<p class="small">The original five cluster attempts produced six peaks. Each new mode uses a budget of 14. The four new modes were checked across 32 seeds each. The exclusion strip is straight and does not follow the shoreline. Distant peaks can overlap.</p>
+<p class="small">After placement, a second C++ function scores candidate lake basins against the height samples. It builds the water and banks as procedural meshes and scatters seven groups of instances. I can adjust lake count, lake size, forest density and reed density independently.</p></details></div>
+
+<div id="combinations" class="screen">
+<h2>Try a different seed</h2>
+<p class="desc">These nine UE captures use the original cluster mode. Ground Seed swaps the tiles. Layout Seed moves the mountains. Both changes trigger a fresh pass over the water and vegetation.</p>
+<div class="selectors"><div><h3>Ground seed</h3><div class="controls" role="group" aria-label="Ground seed" id="ground"></div></div><div><h3>Layout seed</h3><div class="controls" role="group" aria-label="Mountain layout seed" id="runs"></div></div></div>
+<div class="comparison"><figure><img id="result" src="assets/top-73-42.jpg" alt="Ground 73 and layout 42 from above"><figcaption id="readout" aria-live="polite"></figcaption></figure>
+<figure class="gridbox"><div id="map" role="img" aria-label="Ground tiles and occupied cells"></div><figcaption><span class="key a">Tile A</span><span class="key b">Tile B</span><span class="key peak">Mountain</span></figcaption></figure></div>
+</div>
+<div class="intro"><h3>My contribution</h3><p>I built the original Blueprint generator, made the terrain kit in Gaea and authored materials in Designer and Unreal.</p></div>
+<h2>Two ground tiles, three mountains</h2>
+<p class="desc">The ground tiles carry subtle relief. A crater, a peak and a long ridge give the skyline three distinct profiles. Keeping them separate lets me vary the silhouette without sculpting a new heightfield for every composition.</p>
+<div class="kit"><figure><img loading="lazy" src="assets/flat.jpg" alt="Gaea preview of low relief"><figcaption>Ground A</figcaption></figure><figure><img loading="lazy" src="assets/ridge.jpg" alt="Gaea preview of a broken shelf"><figcaption>Ground B</figcaption></figure><figure><img loading="lazy" src="assets/crater.jpg" alt="Gaea preview of the crater"><figcaption>Crater</figcaption></figure><figure><img loading="lazy" src="assets/peak.jpg" alt="Gaea preview of the peak"><figcaption>Peak</figcaption></figure><figure><img loading="lazy" src="assets/range.jpg" alt="Gaea preview of a long ridge"><figcaption>Ridge</figcaption></figure></div>
+<div class="links screen"><a href="assets/gaea.jpg">View the crater graph in Gaea ↗</a></div>
+</section>
+<section id="layout">
+<div class="topline print">Art Tools &nbsp; / &nbsp; Auto Terrain Tool <span>02 &nbsp; / &nbsp; 03</span></div>
+<div class="tag">01 &nbsp; / &nbsp; Artist controls</div>
+<h2>Keep the ridges, move the lakes</h2>
+<p class="lead">I held Ground Seed at 73 and Layout Seed at 42. Changing only Ecology Seed moves the water and forest clusters. Returning to 0 restores the opening view.</p>
+<figure class="screen movie"><video controls muted playsinline preload="none" poster="assets/tiles-card.jpg" src="assets/Terrain_Ecology_8s.mp4" aria-label="Identical mountain pass with ecology seeds 0, 23, 67 and 0"></video><figcaption><b>Ecology seed &nbsp; / &nbsp; 0 · 23 · 67 · 0</b><a href="assets/Terrain_Ecology_8s.mp4">Open clip &nbsp; / &nbsp; 08 s ↗</a></figcaption></figure>
+<div class="trio print"><figure><img src="assets/tiles-card.jpg" alt="Mountain pass with the default ecology"><figcaption><a href="https://williamlog10.github.io/TechArt/Art_Tools/assets/Terrain_Ecology_8s.mp4">Ecology 0 · Play 8 s</a></figcaption></figure><figure><img src="assets/eco23.jpg" alt="Lake and forest pattern with ecology seed 23"><figcaption>Ecology 23</figcaption></figure><figure><img src="assets/eco67.jpg" alt="Lake and forest pattern with ecology seed 67"><figcaption>Ecology 67</figcaption></figure></div>
+<div class="intro"><h3>Lock Layout</h3><p>Lock Layout holds the ground, mountains, lakes and vegetation in place while I adjust the materials. I checked that restoring the seeds reproduces the same placement.</p></div>
+<div class="tag">02 &nbsp; / &nbsp; Inside the Blueprint</div>
+<h2>Reading the grid</h2>
+<div class="logic"><div>
+<p>In the original cluster mode, the Blueprint tests a single cell or a pair along X or Y. With <b>five attempts</b>, seeds 42, 48 and 90 placed six, six and eight mountains on the same 64 ground tiles.</p><p class="small" style="margin-top:1em">The Blueprint reads each cell at <code>X + Y × GridSizeX</code>. Each number identifies a mountain mesh. Dots mark free cells.</p>
+</div><figure class="gridbox"><div id="states" role="img" aria-label="Six mountain cells in layout 42"></div><figcaption>Layout 42 <span>+X → &nbsp; +Y ↓</span></figcaption></figure></div>
+<div class="finding"><h3>Fixing the +Y test</h3><p>For a pair starting at (2, 2), the revised Blueprint checks (2, 3) instead of (3, 0). All 19,500 checks passed across three footprints, including occupied cells and out-of-bounds candidates.</p></div>
+<details class="screen"><summary>Trace the +Y test on the grid</summary><div class="testrow"><div class="example" role="img" aria-label="Part of the 8 by 8 grid. From cell 2,2 the pair extends down to 2,3. The second lookup goes to 3,0."><span class="">0,0</span><span class="">1,0</span><span class="">2,0</span><span class="checked">3,0</span><span class="">0,1</span><span class="">1,1</span><span class="">2,1</span><span class="">3,1</span><span class="">0,2</span><span class="">1,2</span><span class="start">2,2</span><span class="">3,2</span><span class="">0,3</span><span class="">1,3</span><span class="target">2,3</span><span class="">3,3</span></div><div><h3>One occupied cell per test</h3><p>The second cell after <b class="start">2,2</b> along +Y is <b class="target">2,3</b>. The old graph sent Y + 1 into the X input and read <b class="checked">3,0</b>. The revised graph keeps X and increments Y.</p><table><thead><tr><th>Occupied</th><th>Original</th><th>Revised</th></tr></thead><tbody><tr><td>3,2</td><td>Allow</td><td>Allow</td></tr><tr><td class="target">2,3</td><td>Allow</td><td>Block</td></tr><tr><td class="checked">3,0</td><td>Block</td><td>Allow</td></tr></tbody></table></div></div></details><div class="links screen"><a href="assets/footprint.jpg">Original wiring before the fix ↗</a><a href="assets/cluster.mp4">Original 10 × 10 editor demo ↗</a></div>
+</section>
+<section id="surface">
+<div class="topline print">Art Tools &nbsp; / &nbsp; Auto Terrain Tool <span>03 &nbsp; / &nbsp; 03</span></div>
+<div class="tag">03 &nbsp; / &nbsp; Material controls</div>
+<h2>Move the biome boundary</h2>
+<p class="lead">I kept Layout 42 fixed and moved <b>Biome Split X</b> across the valley. Grass gives way to sand while the peaks, lakes and camera stay in place.</p>
+<div class="controls screen" id="split" role="group" aria-label="Biome Split X captures"></div>
+<figure class="screen scene"><img id="scene" src="assets/pass42.jpg" alt="Fixed view of the terrain"><figcaption><b id="value" aria-live="polite">Biome Split X &nbsp; / &nbsp; 1000</b><span>Blend range &nbsp; 800</span></figcaption></figure>
+<div class="compare print"><figure><img loading="lazy" src="assets/grass42.jpg" alt=""><figcaption>Split X &nbsp; / &nbsp; −600</figcaption></figure><figure><img loading="lazy" src="assets/sand42.jpg" alt=""><figcaption>Split X &nbsp; / &nbsp; 2500</figcaption></figure></div>
+<div class="intro"><h3>Shared materials</h3><p>The revised Blueprint creates one material instance for the ground and one for the mountains. In the seed 42 shot, all six mountains share a single set of surface controls.</p></div>
+<div class="lower"><div><h3>From texture to terrain</h3><p>I used Designer to build surface variation at the texture scale. In Unreal, slope brings rock onto steep faces, while height and noise break up the transition across the tiles.</p>
+<div class="links screen"><a href="assets/designer.jpg">Designer graph ↗</a><a href="assets/layers.jpg">Unreal material ↗</a></div></div>
+<div class="swatches"><figure><img loading="lazy" src="assets/rock.jpg" alt="Fissured ground material in Designer"><figcaption>Fissures</figcaption></figure><figure><img loading="lazy" src="assets/sand.jpg" alt="Sand surface in Designer"><figcaption>Sand</figcaption></figure></div></div>
+<div class="finding"><h3>Scope</h3><p>The tool builds background terrain. The water follows low ground and the banks are generated meshes. The distant skyline stays fixed. A walkable version would also need seam and collision checks.</p></div>
+<p class="small">I used AI to help implement the lake and vegetation pass and optimize the placement code.</p></section></main>
+<footer class="wrap screen"><span>Art Tools &nbsp; / &nbsp; 01</span><a href="Auto-Terrain-Tool.pdf">Three-page PDF ↗</a><a href="#top">Back to top ↑</a></footer><script>
+function openPlacement(){
+  if(location.hash !== '#placement') return;
+  const info = document.getElementById('placement');
+  info.open = true;
+  info.scrollIntoView({block:'center'});
+}
+window.addEventListener('hashchange',openPlacement);
+window.addEventListener('load',openPlacement);
+</script></body></html>

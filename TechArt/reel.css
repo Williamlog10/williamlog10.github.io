@@ -1,0 +1,7 @@
+dialog.preview-film{background:#10151b;border:0;padding:0;width:min(94vw,1150px);color:#faf9f6;font:15px/1.45 'Segoe UI',Arial,sans-serif;margin:auto;max-height:94dvh}
+.preview-film::backdrop{background:rgba(8,11,14,.84)}
+.preview-film div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 16px}
+.preview-film a,.preview-film button{font:inherit;color:inherit;background:none;border:0;padding:12px 0;cursor:pointer;text-decoration:none}
+.preview-film a:hover,.preview-film button:hover{text-decoration:underline}
+.preview-film video{display:block;width:100%;max-height:calc(94dvh - 116px);background:black;object-fit:contain}
+body:has(.preview-film[open]){overflow:hidden}

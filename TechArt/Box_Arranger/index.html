@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Box Stacker · Art Tools</title><meta name="description" content="An Unreal Engine 5.7 Blueprint for dressing warehouse bays. Compare presets, overflow handling and automatic spacing for rotated cartons.">
+<link rel="stylesheet" href="case.css"><script src="case.js" defer></script><link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script defer src="../chapters.js?v=9"></script><script src="../site.js?v=10" defer></script>
+<link rel="canonical" href="https://williamlog10.github.io/TechArt/Box_Arranger/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="William Mao · Rendering Technical Artist">
+<meta property="og:title" content="Box Stacker | William Mao">
+<meta property="og:description" content="A Blueprint tool for packing cartons with automatic clearance and capacity feedback.">
+<meta property="og:url" content="https://williamlog10.github.io/TechArt/Box_Arranger/">
+<meta property="og:image" content="https://williamlog10.github.io/TechArt/Box_Arranger/assets/cover.jpg">
+<meta property="og:image:alt" content="Box Stacker | William Mao">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Box Stacker | William Mao">
+<meta name="twitter:description" content="A Blueprint tool for packing cartons with automatic clearance and capacity feedback.">
+<meta name="twitter:image" content="https://williamlog10.github.io/TechArt/Box_Arranger/assets/cover.jpg">
+</head>
+<body data-work="Box_Arranger" id="top"><header class="wrap screen"><a class="brand" href="../UE_Tools/index.html">UE Tools</a><nav><a href="#layout">Layouts</a><a href="#limit">Capacity</a><a href="#spacing">Clearance</a><a href="#finish">Surfaces</a><a href="Box-Stacker.pdf">PDF ↗</a></nav></header>
+<main class="wrap">
+<section id="layout">
+<div class="topline print">Rendering TA &nbsp; / &nbsp; Art Tools 02 <span>01 &nbsp; / &nbsp; 04</span></div>
+<div class="tag">Art Tools 02 &nbsp; / &nbsp; Unreal Engine 5.7</div>
+<h1>Box Stacker</h1>
+<p class="lead">A warehouse stack needs straight rows. A loading area needs gaps and a few open flaps. Three Blueprint presets give artists a starting point, with controls for spacing, wear and the number of cartons.</p>
+<figure class="screen movie reel"><video controls muted playsinline preload="none" poster="assets/cover.jpg" src="assets/Box_Stacker_8s.mp4" aria-label="UE 5.7 capture of three presets and an over-capacity request"></video><figcaption><b>Runtime capture &nbsp; / &nbsp; 08 s</b><a href="assets/Box_Stacker_8s.mp4">Open clip ↗</a></figcaption></figure>
+<figure class="print cover"><img src="assets/cover.jpg" alt="Cartons ready for dispatch"><figcaption><b>Warehouse dressing</b><span>BP_Box &nbsp; / &nbsp; UE 5.7</span></figcaption></figure>
+<div class="intro"><h3>How to use it</h3><p>Drag a preset into the level, then adjust its settings in Details. Each stack has its own seed, so the same inputs reproduce the layout. The thin outline marks the reference footprint.</p></div>
+<h2>Three starting points</h2>
+<div class="trio"><figure><img loading="lazy" src="assets/warehouse.jpg" alt="A regular stack with two layers"><figcaption><b>Warehouse</b>25 boxes</figcaption></figure><figure><img loading="lazy" src="assets/staging.jpg" alt="Loose loading area with open boxes"><figcaption><b>Staging</b>17 boxes</figcaption></figure><figure><img loading="lazy" src="assets/damaged.jpg" alt="A tall stack with moisture along the floor"><figcaption><b>Water damage</b>19 boxes</figcaption></figure></div>
+<p class="desc">Warehouse keeps rows straight. Staging varies size and yaw across a wider base. Water Damage builds upward and darkens the bottom layer.</p>
+<div class="screen more"><h3>One delivery, three footprints</h3><p>Compare 20 cartons on different bases. A 5 × 4 base keeps everything on the floor. A 4 × 3 base saves eight floor positions and needs three layers.</p><div class="screen">
+<div class="controls" role="group" id="shapes" aria-label="Base dimensions"></div>
+<figure class="bay"><img loading="lazy" id="stack" src="assets/bay43.jpg" alt="Twenty cartons in three layers on a studio floor"><figcaption><b id="result" aria-live="polite">4 × 3 base / 12 + 6 + 2</b><span>20 cartons &nbsp; / &nbsp; Fixed camera</span></figcaption></figure></div>
+</div>
+</section>
+<section id="limit">
+<div class="topline print">Art Tools 02 &nbsp; / &nbsp; Box Stacker <span>02 &nbsp; / &nbsp; 04</span></div>
+<div class="tag">01 &nbsp; / &nbsp; Placement logic</div>
+<h2>Where does carton 31 go?</h2>
+<p class="lead">Each new layer loses one row and one column. With a 4 × 4 base and four layers, the stack has room for <b>16 + 9 + 4 + 1 = 30 cartons</b>.</p>
+<div class="screen">
+<div class="controls" id="counts" role="group" aria-label="Requested carton count"></div>
+<div class="stacktest"><figure><img loading="lazy" id="test" src="assets/n30.jpg" alt="Four-layer stack"><figcaption><b id="numbers" aria-live="polite">30 requested / 30 placed</b><span>Runtime capture</span></figcaption></figure><div class="plans"><div class="mini">Layer occupancy</div><div id="maps" role="img" aria-label="Recorded layer occupancy"></div><p class="small" id="summary"></p></div></div>
+</div>
+<div class="print trio"><figure><img loading="lazy" src="assets/n16.jpg" alt=""><figcaption><b>16 requested</b><span>16 placed</span></figcaption></figure><figure><img loading="lazy" src="assets/n30.jpg" alt=""><figcaption><b>30 requested</b><span>30 placed</span></figcaption></figure><figure><img loading="lazy" src="assets/n31.jpg" alt=""><figcaption><b>31 requested</b><span>1 unplaced</span></figcaption></figure></div>
+<div class="intro"><h3>At the limit</h3><p>The original preview went blank at 31. The revised Blueprint keeps all 30 cartons and reports one unplaced. Widening the base to 5 × 4 raises capacity to 40.</p></div>
+<h2>How the inset changes the stack</h2>
+<div class="pair"><figure><img loading="lazy" src="assets/flush.jpg" alt="Upper layer aligned to the lower corner"><figcaption><b>0 cm</b>Aligned to the corner</figcaption></figure><figure><img loading="lazy" src="assets/inset.jpg" alt="Upper layer inset by half a cell"><figcaption><b>80 cm</b>Half a cell inward</figcaption></figure></div>
+<p class="desc">Both previews place 23 boxes as 16 + 7. An 80 cm inset moves the upper grid half a step along each axis. The seven cartons still fill in row order, so the last row remains incomplete.</p>
+<p class="testnote">53 capacity tests covered eight grid configurations. Counts include carton bodies and exclude tape meshes.</p><p class="links screen"><a href="assets/graph211533.png">Open the archived generation graph ↗</a></p>
+</section>
+<section id="spacing">
+<div class="topline print">Art Tools 02 &nbsp; / &nbsp; Box Stacker <span>03 &nbsp; / &nbsp; 04</span></div>
+<div class="tag">02 &nbsp; / &nbsp; Automatic clearance</div>
+<h2>Give rotated corners room</h2>
+<p class="lead">At the requested spacing of 145 cm, the corners of neighboring cartons can overlap. The Blueprint increased the center spacing to 185.1 cm for these 16 cartons.</p>
+<div class="pair tops"><figure><img loading="lazy" src="assets/requested.jpg" alt="Tight four by four grid reconstructed at the requested spacing"><figcaption><b>145 cm</b>26 overlapping pairs</figcaption></figure><figure><img loading="lazy" src="assets/protected.jpg" alt="Same sixteen cartons with sufficient clearance"><figcaption><b>185.1 cm</b>0 overlapping pairs</figcaption></figure></div>
+<p class="desc">The left view reconstructs the requested grid with the same meshes and rotations as the protected result. Both use seed 27, XY scale 42 and up to 15° of yaw. The counts compare oriented bounds, including tape.</p>
+<div class="intro"><h3>Why it works</h3><p>The minimum pitch accounts for the largest allowed carton, the tape and the widest projected corner within the yaw range. An extra 2 cm separates neighbors. The stack may grow beyond the outline.</p></div>
+<div class="finding"><h3>Runtime check</h3><p>Construction and BeginPlay used to generate the same stack twice. Keeping generation in the Construction Script brought a 23-carton request from 46 bodies down to 23. All three presets matched their editor layouts at runtime.</p></div>
+<p class="testnote">32 stress cases covered 10,400 carton pairs. No overlapping bounds were detected within a stack. The tool does not check walls, props or neighboring stacks.</p>
+</section>
+<section id="finish">
+<div class="topline print">Art Tools 02 &nbsp; / &nbsp; Box Stacker <span>04 &nbsp; / &nbsp; 04</span></div>
+<div class="tag">03 &nbsp; / &nbsp; Asset variation</div>
+<h2>Break up the repeated shapes</h2>
+<p class="lead">Closed cartons form the lower layers. On the highest occupied layer, the Blueprint can swap in a carton with open flaps. Separate tape meshes and printed markings add variation at the front of the stack.</p>
+<div class="trio parts"><figure><img loading="lazy" src="assets/p211228.jpg" alt="Closed carton in Substance 3D Painter"><figcaption>Closed carton</figcaption></figure><figure><img loading="lazy" src="assets/p211252.jpg" alt="Open carton in Substance 3D Painter"><figcaption>Open carton</figcaption></figure><figure><img loading="lazy" src="assets/p211306.jpg" alt="Tape mesh in Substance 3D Painter"><figcaption>Tape mesh</figcaption></figure></div>
+<div class="intro"><h3>Surface controls</h3><p>Water soaks upward from the base of each closed carton on the floor. A height mask with a broken edge darkens the cardboard and lowers its roughness. The camera and layout stay fixed for this comparison.</p></div>
+<div class="screen"><div id="moisture" class="controls" role="group" aria-label="Water damage comparison"></div>
+<figure><img loading="lazy" id="wick" src="assets/wet.jpg" alt="Moisture along the base of the cartons"><figcaption><b id="wickLabel" aria-live="polite">Water damage on</b>19 cartons &nbsp; / &nbsp; Fixed camera</figcaption></figure></div>
+<div class="pair wetprint"><figure><img loading="lazy" src="assets/dry.jpg" alt="Dry cardboard"><figcaption>Water damage off</figcaption></figure><figure><img loading="lazy" src="assets/wet.jpg" alt="A ragged moisture line rises from the base"><figcaption>Water damage on</figcaption></figure></div>
+<details class="screen legacy"><summary>Original editor controls &nbsp; / &nbsp; 14 s</summary><p>This early recording shows the tape and print controls before the water mask was corrected.</p><video controls muted playsinline preload="none" poster="assets/controls.jpg" src="assets/Box_Surface_14s.mp4" aria-label="Archived editor recording before the moisture fix"></video></details>
+<p class="links screen"><a href="assets/graph211549.png">Tape Blueprint ↗</a><a href="assets/graph211630.png">Material graph ↗</a></p>
+<div class="finding"><h3>My contribution</h3><p>I built the original Blueprint stacking system and its material controls. The revision adds presets, automatic clearance and overflow reporting while keeping the original carton and tape assets.</p></div>
+<p class="credit">BP_Box &nbsp; / &nbsp; UE 5.7 · Substance 3D Painter &amp; Designer. I used AI to optimize Blueprint checks for spacing and capacity.</p>
+</section></main>
+<footer class="wrap screen"><span>Art Tools &nbsp; / &nbsp; 02</span><a href="Box-Stacker.pdf">Four-page PDF ↗</a><a href="#top">Back to top ↑</a></footer></body></html>

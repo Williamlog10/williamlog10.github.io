@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<title>William Mao — Technical Artist · Rigging &amp; Tools</title>
+<meta name="description" content="William Mao’s Maya rig tests, Houdini motion retargeting, artist tools in Unreal Engine, Unity team project and C++ grass renderer.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="reel.css">
+<script defer src="reel.js"></script>
+<script defer src="portfolio.js"></script>
+</head>
+<body id="start">
+<a class="skip" href="#work">Skip to work</a>
+<header>
+  <a class="brand" href="#start"><img src="mark.svg" width="24" height="19" alt="">William Mao</a>
+  <span class="role">Technical Artist</span>
+  <nav aria-label="Portfolio">
+    <a href="#tools">Tools</a>
+    <a href="#other">Other work</a>
+    <a href="#about">About</a>
+    <a class="resume" href="William-Mao-TechArt.pdf" target="_blank" rel="noopener">Resume ↗</a>
+  </nav>
+</header>
+<main id="work">
+  <section class="lead" aria-labelledby="rig">
+    <div class="heading">
+      <h1 id="rig"><a href="Rigging_Mocap/">Rigging &amp; Motion Capture</a></h1>
+      <div class="actions">
+        <a class="play" href="Rigging_Mocap/assets/performance.mp4" data-reel="Motion capture film">Final film <time datetime="PT20S">0:20</time></a>
+        <a class="link" href="Rigging_Mocap/">Full project →</a>
+      </div>
+    </div>
+    <div class="stage" data-mode="test">
+      <figure class="test">
+        <video id="demo" aria-label="Maya rig test. Active controls are yellow." width="1280" height="800" controls muted playsinline preload="metadata" poster="Rigging_Mocap/assets/rig-tests.webp" src="Rigging_Mocap/assets/rig-tests.mp4"></video>
+        <figcaption class="transport" hidden>
+          <button type="button" id="toggle" aria-label="Play rig test" aria-controls="demo">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg>
+          </button>
+          <span class="shot">FK arm swing</span>
+          <input type="range" aria-label="Seek rig test" step="0.01" min="0" max="12" value="0">
+          <span class="clock">0:00 / 0:12</span>
+          <button type="button" id="enlarge" aria-label="Open rig test in full screen" hidden>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.7" d="M2 8V2H8M12 2H18V8M2 12V18H8M12 18H18V12"/></svg>
+          </button>
+        </figcaption>
+      </figure>
+      <figure class="inspect" data-layer="controls">
+        <a class="plate" href="Rigging_Mocap/#rig" aria-label="Inspect the arm, torso and finger controls">
+          <img src="Rigging_Mocap/assets/full.webp" alt="Full-body Maya rig" width="1060" height="1280">
+          <img class="controls" src="Rigging_Mocap/assets/full-controls.svg" alt="">
+          <img class="joints" src="Rigging_Mocap/assets/full-joints.svg" alt="">
+        </a>
+        <figcaption class="switch" role="group" aria-label="Rig display" hidden>
+          <button type="button" aria-pressed="true" data-show="test">Rig test</button>
+          <button type="button" aria-pressed="false" data-show="model">Model</button>
+          <button type="button" aria-pressed="true" data-show="controls">Controls</button>
+          <button type="button" aria-pressed="false" data-show="joints">Joints</button>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="notes">
+      <p>I built the rig in Maya. In Houdini KineFX, I adjusted the elbow to keep the wrist clear of the knee during the crouch.</p>
+      <a href="Rigging_Mocap/#check">Frame 33 before and after →</a>
+    </div>
+  </section>
+  <section id="tools" aria-labelledby="tools-title">
+    <div class="heading">
+      <h2 id="tools-title"><a href="UE_Tools/">Unreal Engine Tools</a></h2>
+      <a class="play" data-reel="Unreal Engine tools" href="UE_Tools/UE_Tools_30s.mp4">Both tools <time datetime="PT30S">0:30</time></a>
+    </div>
+    <div class="pair">
+      <article>
+        <a class="project" href="Box_Arranger/">
+          <img src="Box_Arranger/assets/cover.jpg" loading="lazy" width="900" height="506" alt="Cartons with small variations in rotation and spacing">
+          <h3>Box Stacker</h3>
+        </a>
+        <p>Asking for 31 cartons used to clear the preview. I changed the Blueprint to keep the 30 that fit and report one left over.</p>
+        <div class="meta"><a href="Box_Arranger/#limit">Try carton 31 →</a><a class="play" data-reel="Box Stacker" href="Box_Arranger/assets/Box_Stacker_8s.mp4" aria-label="Watch the Box Stacker demo, 8 seconds">0:08</a></div>
+      </article>
+      <article>
+        <a class="project" href="Art_Tools/">
+          <img src="Art_Tools/assets/overview.jpg" loading="lazy" width="900" height="506" alt="Generated mountain ridges flanking a forested lake">
+          <h3>Auto Terrain</h3>
+        </a>
+        <p>Once I liked the shape of the valley, I wanted to keep it. I gave the lakes and trees their own seed so I could move them independently of the mountains.</p>
+        <div class="meta"><a href="Art_Tools/#placement">C++ placement and Blueprint setup →</a><a class="play" data-reel="Auto Terrain" href="Art_Tools/assets/Terrain_Generation_22s.mp4" aria-label="Watch the terrain demo, 22 seconds">0:22</a></div>
+      </article>
+    </div>
+  </section>
+  <section id="other" aria-label="Other work">
+    <article>
+      <a class="thumb" href="Human_Error/" aria-label="Open Human Error"><img src="Human_Error/assets/office.jpg" loading="lazy" width="900" height="506" alt="An inspection station in the team’s Unity game"></a>
+      <div>
+        <h2><a href="Human_Error/">Human Error</a></h2>
+        <p>I modeled the inspection stations and drew four frames of smoke to signal a breakdown. I checked the sprites into Perforce, and a teammate wired them into the Unity prefab shared by all five stations.</p>
+        <div class="meta"><a href="Human_Error/#handoff">Perforce handoff →</a><a class="play" data-reel="Human Error · Scanner failure" href="Human_Error/assets/scanner-check.mp4">Scanner test <time datetime="PT13S">0:13</time></a></div>
+      </div>
+    </article>
+    <article>
+      <a class="thumb" href="Grass_Land/" aria-label="Open Grass Land"><img src="Grass_Land/assets/r2-7.jpg" loading="lazy" width="900" height="506" alt="A hillside in my OpenGL grass renderer"></a>
+      <div>
+        <h2><a href="Grass_Land/">Grass Land</a></h2>
+        <p>I batched the grass draws in my C++ renderer and checked the same frame in RenderDoc. The draw count fell from 3,305 to 2. The images matched pixel for pixel.</p>
+        <div class="meta"><a href="Grass_Land/#frame-240">Frame 240 in RenderDoc →</a><a class="play" data-reel="Grass Land" href="Grass_Land/assets/Grass_Land_Reel_27s.mp4">0:27</a></div>
+      </div>
+    </article>
+  </section>
+  <section id="about" aria-labelledby="name">
+    <div><h2 id="name">William Mao</h2><p>Technical Artist · Rigging &amp; Tools</p></div>
+    <div><p>I like getting an effect to look right, then figuring out how to make it easy to change. In Maya, I put the finger curl on the wrist so I could pose the whole hand with one control.</p>
+    <p>I study Games and Simulation Arts and Sciences at Rensselaer Polytechnic Institute. I expect to graduate in May 2028 and I’m looking for a summer 2027 technical art internship.</p>
+    <p class="contact"><a href="mailto:maofeiyu066@gmail.com">maofeiyu066@gmail.com</a><a href="William-Mao-TechArt.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a></p></div>
+  </section>
+</main>
+<footer><a href="#start">Back to top ↑</a></footer>
+</body>
+</html>
